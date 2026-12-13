@@ -364,13 +364,15 @@ may still mark it 1 if the code you can see clearly shows it.
 Omitted code contained no anchor for any category. Do not speculate about it."""
 
 
-def build_prompt(sample, sliced=False):
+def build_prompt(sample, sliced=False, preamble=SLICE_PREAMBLE):
+    """A reduced input carries its reducer's preamble; a reducer whose PREAMBLE is None
+    (e.g. comment removal only) is sent exactly like a complete source."""
     note = ("\n\n[NOTE: source truncated to the first %d characters of %d]"
             % (len(sample["source"]), sample["source_chars"])) if sample["truncated"] else ""
-    if sliced:
+    if sliced and preamble:
         return (
             "Classify the following Solidity contract against DASP categories 1-8.\n\n"
-            + SLICE_PREAMBLE + "\n\n```solidity\n" + sample["source"] + "\n```" + note
+            + preamble + "\n\n```solidity\n" + sample["source"] + "\n```" + note
         )
     return (
         "Classify the following Solidity contract against DASP categories 1-8.\n\n"
@@ -457,8 +459,10 @@ def main():
     data = json.load(open(args.samples))
     samples = data["samples"]
 
+    preamble = None
     if args.slice:
         slicer = __import__(args.slicer)
+        preamble = getattr(slicer, "PREAMBLE", SLICE_PREAMBLE)
         pre = post = 0
         for smp in samples:
             pre += len(smp["source"])
@@ -507,7 +511,7 @@ def main():
     for i, s in enumerate(samples, 1):
         print(f"[{i}/{len(samples)}] contract {s['contractID']} "
               f"({s['source_chars']} chars) ...", end="", flush=True)
-        envelope, wall, err = call_claude(build_prompt(s, args.slice), args.model, args.effort,
+        envelope, wall, err = call_claude(build_prompt(s, args.slice, preamble), args.model, args.effort,
                                           args.timeout, PROMPTS[args.prompt])
         total_wall += wall
 
