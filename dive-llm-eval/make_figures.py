@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = [os.path.join(HERE, '..', 'manuscript'), os.path.join(HERE, '..', 'manuscript_conference')]
+OUT = [os.path.join(HERE, '..', 'manuscript')]
 
 INK, MUTE, RULE = '#1b2733', '#5a6672', '#c8d0d6'
 SLICE, BASE, WARM = '#1f6f8b', '#9fb3bf', '#c2683a'
@@ -30,6 +30,31 @@ def save(fig, name):
                         facecolor='white', pad_inches=0.08)
     plt.close(fig)
     print('wrote', name)
+
+
+# ------------------------------------------------------------------ uncertainty
+import json as _json
+import numpy as _np
+_FINAL = os.path.join(HERE, 'results', 'exp200', 'final200')
+_ARMS = {'A': 'arm1_simple_full.json', 'B': 'armB_full_cal5.json', 'C': 'arm2_v5_slice2.json'}
+_STATS = os.path.join(HERE, 'results', 'revision', 'statistics.json')
+
+def _per_contract(field):
+    out = {}
+    for a, f in _ARMS.items():
+        recs = _json.load(open(os.path.join(_FINAL, f)))['records']
+        if field == 'tokens':
+            out[a] = _np.array([r['usage']['total_tokens'] for r in recs], float)
+        elif field == 'cost':
+            out[a] = _np.array([r['cost_usd'] for r in recs], float)
+        else:
+            out[a] = _np.array([r['wall_seconds'] for r in recs], float)
+    return out
+
+def _mean_ci(x, B=10000, seed=0):
+    rng = _np.random.default_rng(seed)
+    m = x[rng.integers(0, len(x), (B, len(x)))].mean(1)
+    return x.mean(), _np.percentile(m, 2.5), _np.percentile(m, 97.5)
 
 # ------------------------------------------------------------------ Fig. 1
 def box(ax, x, y, w, h, text, face='white', edge=INK, lw=1.1, fs=9.5, weight='normal'):
@@ -70,7 +95,7 @@ def figure_pipeline():
     node(0.58, 0.72, 0.16, 0.16, 'LLM detector')
     link(0.74, 0.80, 0.775)
     node(0.78, 0.72, 0.19, 0.16, 'eight DASP\nlabels')
-    ax.text(0.97, 0.672, '10,465 tokens  ·  $0.089  ·  20.8 s  ·  F1 0.342',
+    ax.text(0.97, 0.672, '10,465 tokens  ·  $0.089  ·  20.7 s  ·  F1 0.342',
             fontsize=8.4, color=MUTE, ha='right')
 
     ax.plot([0.02, 0.97], [0.615, 0.615], color=RULE, lw=0.8, ls=(0, (5, 4)))
@@ -97,9 +122,9 @@ def figure_pipeline():
     node(0.72, 0.26, 0.15, 0.14, 'LLM detector')
     link(0.872, 0.33, 0.888)
     node(0.89, 0.26, 0.08, 0.14, 'eight\nlabels')
-    ax.text(0.97, 0.212, '4,689 tokens  ·  $0.032', fontsize=8.4, color=SLICE,
+    ax.text(0.97, 0.212, '11,097 tokens  ·  $0.078', fontsize=8.4, color=SLICE,
             ha='right', fontweight='bold')
-    ax.text(0.97, 0.155, '8.4 s  ·  F1 0.693', fontsize=8.4, color=SLICE,
+    ax.text(0.97, 0.155, '20.3 s  ·  F1 0.693', fontsize=8.4, color=SLICE,
             ha='right', fontweight='bold')
 
     ax.text(0.02, 0.03,
@@ -114,6 +139,10 @@ F1_A = [0.19, 0.41, 0.46, 0.17, 0.58, 0.44, 0.67, 0.09]
 F1_B = [0.82, 0.82, 0.80, 0.42, 0.58, 0.57, 0.60, 0.00]
 F1_C = [0.82, 0.83, 0.74, 0.47, 0.62, 0.52, 0.58, 0.00]
 POS = [98, 144, 38, 26, 16, 84, 42, 15]
+CATS_KEY = {'Reentrancy': 'Reentrancy', 'Access Control': 'Access Control',
+            'Unchecked Return\nValues': 'Unchecked Return Values', 'DoS': 'DoS',
+            'Bad Randomness': 'Bad Randomness', 'Arithmetic': 'Arithmetic',
+            'Time manipulation': 'Time manipulation', 'Front Running': 'Front Running'}
 BASE2 = '#c9d6de'
 
 def figure_per_category():
@@ -127,17 +156,21 @@ def figure_per_category():
 
     def label(v, y, bar_colour):
         """Value inside the bar when it is long enough, outside when it is not."""
-        if v >= 0.16:
+        if False:
             ax.text(v - 0.014, y, f'{v:.2f}', va='center', ha='right', fontsize=7.6,
                     color=INK if bar_colour == BASE2 else 'white', zorder=4)
         else:
             ax.text(v + 0.012, y, f'{v:.2f}', va='center', ha='left', fontsize=7.6,
                     color=bar_colour if bar_colour != BASE2 else MUTE, zorder=4)
 
+    pc = _json.load(open(_STATS))['all']['per_category']
+    names = [CATS_KEY[CATS[i]] for i in order]
     for i, (a, b, c) in enumerate(zip(a_, b_, c_)):
-        ax.barh(i + h, a, height=h, color=BASE2, edgecolor='none', zorder=2)
-        ax.barh(i, b, height=h, color=BASE, edgecolor='none', zorder=2)
-        ax.barh(i - h, c, height=h, color=SLICE, edgecolor='none', zorder=2)
+        for v, y, col, arm in ((a, i + h, BASE2, 'A'), (b, i, BASE, 'B'), (c, i - h, SLICE, 'C')):
+            lo, hi = pc[arm][names[i]]['f1'][1], pc[arm][names[i]]['f1'][2]
+            ax.barh(y, v, height=h, color=col, edgecolor='none', zorder=2)
+            ax.errorbar([v], [y], xerr=[[max(v - lo, 0)], [max(hi - v, 0)]], fmt='none',
+                        ecolor=INK, elinewidth=0.6, capsize=1.6, zorder=3)
         label(a, i + h, BASE2); label(b, i, BASE); label(c, i - h, SLICE)
     ax.set_yticks(range(len(cats)))
     ax.set_yticklabels([f'{c}\n({p} positives)' for c, p in zip(cats, pos)], fontsize=9)
@@ -157,21 +190,27 @@ def figure_per_category():
 
 # ------------------------------------------------------------------ Fig. 3
 def figure_resources():
-    fig, axes = plt.subplots(1, 4, figsize=(7.4, 2.15))
-    panels = [('Tokens per contract', (10465, 12351, 4689), '{:,.0f}', '\u221262.0% vs B'),
-              ('Cost per contract (USD)', (0.089, 0.088, 0.032), '{:.3f}', '\u221263.2% vs B'),
-              ('Seconds per contract', (20.8, 26.8, 8.4), '{:.1f}', '\u221268.8% vs B'),
-              ('F1-score', (0.342, 0.695, 0.693), '{:.3f}', 'B \u2248 C  (p = 0.57)')]
+    fig, axes = plt.subplots(1, 4, figsize=(7.4, 2.3))
+    tok, cost, sec = _per_contract('tokens'), _per_contract('cost'), _per_contract('seconds')
+    m = _json.load(open(_STATS))['all']['metrics']
+    panels = [('Tokens per contract', {a: _mean_ci(tok[a]) for a in 'ABC'}, '{:,.0f}', '\u221210.1% vs B'),
+              ('Cost per contract (USD)', {a: _mean_ci(cost[a]) for a in 'ABC'}, '{:.3f}', '\u221211.4% vs B'),
+              ('Seconds per contract', {a: _mean_ci(sec[a]) for a in 'ABC'}, '{:.1f}', '\u221224.2% vs B'),
+              ('F1-score', {a: tuple(m[a]['micro_f1']) for a in 'ABC'}, '{:.3f}', 'B \u2248 C (equivalent)')]
     for ax, (title, vals, fmt, delta) in zip(axes, panels):
-        for x, (v, col) in enumerate(zip(vals, (BASE2, BASE, SLICE))):
+        top = max(v[2] for v in vals.values())
+        for x, (a, col) in enumerate(zip('ABC', (BASE2, BASE, SLICE))):
+            v, lo, hi = vals[a]
             ax.bar([x], [v], width=0.62, color=col, zorder=2)
-            ax.text(x, v, fmt.format(v), ha='center', va='bottom', fontsize=8.0,
+            ax.errorbar([x], [v], yerr=[[v - lo], [hi - v]], fmt='none', ecolor=INK,
+                        elinewidth=0.7, capsize=2.2, zorder=3)
+            ax.text(x, hi + top * 0.03, fmt.format(v), ha='center', va='bottom', fontsize=7.6,
                     color=INK, fontweight='bold' if x == 2 else 'normal')
         ax.set_title(title, fontsize=9, pad=14)
         ax.text(0.5, 1.02, delta, transform=ax.transAxes, ha='center', va='bottom',
-                fontsize=8.6, color=SLICE, fontweight='bold')
+                fontsize=8.4, color=SLICE, fontweight='bold')
         ax.set_xticks([0, 1, 2]); ax.set_xticklabels(['A', 'B', 'C'], fontsize=9)
-        ax.set_ylim(0, max(vals) * 1.34); ax.set_yticks([])
+        ax.set_ylim(0, top * 1.32); ax.set_yticks([])
         for side in ('top', 'right', 'left'):
             ax.spines[side].set_visible(False)
         ax.tick_params(axis='x', length=0)
