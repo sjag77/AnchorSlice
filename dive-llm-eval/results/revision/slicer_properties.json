@@ -1,0 +1,238 @@
+{
+ "sample": 2000,
+ "specificity": {
+  "Reentrancy": {
+   "prevalence": 0.5075,
+   "tag_rate_positive": 0.9990147783251232,
+   "false_candidate_rate": 0.9725888324873097,
+   "candidate_precision": 0.5141987829614605,
+   "tagged_blocks_per_contract": 8.3755
+  },
+  "Access Control": {
+   "prevalence": 0.7525,
+   "tag_rate_positive": 0.9953488372093023,
+   "false_candidate_rate": 0.9878787878787879,
+   "candidate_precision": 0.7539003522898843,
+   "tagged_blocks_per_contract": 14.2275,
+   "broad": {
+    "require(msg.sender": {
+     "fires_in": 0.274,
+     "precision": 0.8613138686131386,
+     "sole_anchor_on_positive": 1
+    },
+    "state-mutating public function": {
+     "fires_in": 0.967,
+     "precision": 0.7564632885211996,
+     "sole_anchor_on_positive": 157
+    }
+   }
+  },
+  "Arithmetic": {
+   "prevalence": 0.423,
+   "tag_rate_positive": 0.9869976359338062,
+   "false_candidate_rate": 0.9644714038128249,
+   "candidate_precision": 0.4286447638603696,
+   "tagged_blocks_per_contract": 7.7025,
+   "broad": {
+    "any arithmetic operator": {
+     "fires_in": 0.9405,
+     "precision": 0.4327485380116959,
+     "sole_anchor_on_positive": 684
+    }
+   }
+  },
+  "Unchecked Return Values": {
+   "prevalence": 0.264,
+   "tag_rate_positive": 0.9981060606060606,
+   "false_candidate_rate": 0.9816576086956522,
+   "candidate_precision": 0.2672413793103448,
+   "tagged_blocks_per_contract": 8.3755
+  },
+  "DoS": {
+   "prevalence": 0.172,
+   "tag_rate_positive": 0.9941860465116279,
+   "false_candidate_rate": 0.9849033816425121,
+   "candidate_precision": 0.17334009123162697,
+   "tagged_blocks_per_contract": 9.333,
+   "broad": {
+    ".length": {
+     "fires_in": 0.48,
+     "precision": 0.2375,
+     "sole_anchor_on_positive": 0
+    },
+    "for/while loop": {
+     "fires_in": 0.4585,
+     "precision": 0.2420937840785169,
+     "sole_anchor_on_positive": 0
+    }
+   }
+  },
+  "Bad Randomness": {
+   "prevalence": 0.0275,
+   "tag_rate_positive": 1.0,
+   "false_candidate_rate": 0.5974293059125964,
+   "candidate_precision": 0.04519309778142974,
+   "tagged_blocks_per_contract": 2.185
+  },
+  "Front Running": {
+   "prevalence": 0.027,
+   "tag_rate_positive": 0.7037037037037037,
+   "false_candidate_rate": 0.9182939362795478,
+   "candidate_precision": 0.020821917808219178,
+   "tagged_blocks_per_contract": 4.0175,
+   "broad": {
+    "approve(": {
+     "fires_in": 0.758,
+     "precision": 0.018469656992084433,
+     "sole_anchor_on_positive": 1
+    },
+    "allowance": {
+     "fires_in": 0.7025,
+     "precision": 0.018505338078291814,
+     "sole_anchor_on_positive": 0
+    }
+   }
+  },
+  "Time manipulation": {
+   "prevalence": 0.2765,
+   "tag_rate_positive": 0.9981916817359855,
+   "false_candidate_rate": 0.3897719419488597,
+   "candidate_precision": 0.4946236559139785,
+   "tagged_blocks_per_contract": 2.076
+  }
+ },
+ "sensitivity": {
+  "6,1": {
+   "dive_size": 0.4340476367244184,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 0.9861111111111112,
+   "dappscan_statement": 0.918013856812933,
+   "dappscan_correct_tag": 0.7586605080831409
+  },
+  "6,2": {
+   "dive_size": 0.43397978352670147,
+   "min_contract_retention": 0.9814814814814815,
+   "smartbugs_statement": 0.9861111111111112,
+   "dappscan_statement": 0.9364896073903002,
+   "dappscan_correct_tag": 0.7771362586605081
+  },
+  "6,3": {
+   "dive_size": 0.43525567561851924,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 0.9953703703703703,
+   "dappscan_statement": 0.9445727482678984,
+   "dappscan_correct_tag": 0.7886836027713626
+  },
+  "8,1": {
+   "dive_size": 0.4387900262998634,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 0.9953703703703703,
+   "dappscan_statement": 0.9226327944572749,
+   "dappscan_correct_tag": 0.7644341801385681
+  },
+  "8,2": {
+   "dive_size": 0.436939339331232,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 0.9953703703703703,
+   "dappscan_statement": 0.9364896073903002,
+   "dappscan_correct_tag": 0.7771362586605081
+  },
+  "8,3": {
+   "dive_size": 0.4378744580855769,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 1.0,
+   "dappscan_statement": 0.9445727482678984,
+   "dappscan_correct_tag": 0.7875288683602771
+  },
+  "10,1": {
+   "dive_size": 0.44289291748502213,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 0.9953703703703703,
+   "dappscan_statement": 0.9249422632794457,
+   "dappscan_correct_tag": 0.766743648960739
+  },
+  "10,2": {
+   "dive_size": 0.4403487600368063,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 0.9953703703703703,
+   "dappscan_statement": 0.9353348729792148,
+   "dappscan_correct_tag": 0.7759815242494227
+  },
+  "10,3": {
+   "dive_size": 0.4411333913775144,
+   "min_contract_retention": 0.9814814814814815,
+   "smartbugs_statement": 1.0,
+   "dappscan_statement": 0.9422632794457275,
+   "dappscan_correct_tag": 0.7852193995381063
+  },
+  "14,1": {
+   "dive_size": 0.44777470308601564,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 0.9953703703703703,
+   "dappscan_statement": 0.930715935334873,
+   "dappscan_correct_tag": 0.76905311778291
+  },
+  "14,2": {
+   "dive_size": 0.44695439032237017,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 0.9953703703703703,
+   "dappscan_statement": 0.9387990762124712,
+   "dappscan_correct_tag": 0.7782909930715936
+  },
+  "14,3": {
+   "dive_size": 0.4468037679222658,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 1.0,
+   "dappscan_statement": 0.9434180138568129,
+   "dappscan_correct_tag": 0.7863741339491916
+  },
+  "20,1": {
+   "dive_size": 0.4505574041202369,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 1.0,
+   "dappscan_statement": 0.9376443418013857,
+   "dappscan_correct_tag": 0.7759815242494227
+  },
+  "20,2": {
+   "dive_size": 0.45015635932497766,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 1.0,
+   "dappscan_statement": 0.9434180138568129,
+   "dappscan_correct_tag": 0.7817551963048499
+  },
+  "20,3": {
+   "dive_size": 0.4500556144246539,
+   "min_contract_retention": 0.9941860465116279,
+   "smartbugs_statement": 1.0,
+   "dappscan_statement": 0.9468822170900693,
+   "dappscan_correct_tag": 0.7886836027713626
+  }
+ },
+ "ablation": {
+  "comments removed only": {
+   "dive_size": 0.5938688921435626,
+   "dappscan_size": 0.6378021383329833,
+   "dappscan_statement_retention": 1.0
+  },
+  "comments + verified library collapse": {
+   "dive_size": 0.47107757447315907,
+   "dappscan_size": 0.5993260299138756,
+   "dappscan_statement_retention": 0.9930715935334873
+  },
+  "anchored windows, no library collapse": {
+   "dive_size": 0.5418816888606918,
+   "dappscan_size": 0.5676399416580922,
+   "dappscan_statement_retention": 0.9399538106235565
+  },
+  "AnchorSlice (revised, full)": {
+   "dive_size": 0.4401468427790114,
+   "dappscan_size": 0.5342166507045296,
+   "dappscan_statement_retention": 0.9353348729792148
+  },
+  "AnchorSlice without category tags": {
+   "dive_size": 0.3989752277334197,
+   "dappscan_size": 0.499158575821338,
+   "dappscan_statement_retention": 0.9353348729792148
+  }
+ }
+}
