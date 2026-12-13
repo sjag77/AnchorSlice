@@ -590,6 +590,16 @@ def main():
                       "f1_vs_dive": round(f1, 4) if f1 is not None else None,
                       "cohens_kappa": round(kappa, 4) if kappa is not None else None}
 
+    # Resource totals are recomputed from every saved record rather than accumulated
+    # during this session: after --resume the session alone would miss every contract
+    # completed before the restart (the defect that understated the original Arm C).
+    totals = {k: sum((r.get("usage") or {}).get(k, 0) for r in records) for k in totals}
+    total_wall = sum(r.get("wall_seconds", 0) or 0 for r in records)
+    total_cli_ms = sum(r.get("cli_duration_ms", 0) or 0 for r in records)
+    total_api_ms = sum(r.get("api_duration_ms", 0) or 0 for r in records)
+    total_cost = sum(r.get("cost_usd", 0.0) or 0.0 for r in records)
+    resumed = any(_RESUMED[k] for k in _RESUMED)
+
     total_cells = len(scored) * len(DASP)
     summary = {
         "model": args.model,
@@ -603,7 +613,8 @@ def main():
         "hamming_loss": round(1 - sum(r["agreement"] for r in scored) / total_cells, 4) if total_cells else None,
         "per_category": per_cat,
         "timing": {
-            "run_wall_seconds": round(run_wall, 2),
+            "run_wall_seconds": round(run_wall, 2),      # this session only
+            "resumed": resumed,
             "sum_per_call_wall_seconds": round(total_wall, 2),
             "sum_cli_duration_ms": total_cli_ms,
             "sum_api_duration_ms": total_api_ms,
@@ -635,8 +646,9 @@ def main():
               f"{m['fp']:>4}{m['fn']:>4}{m['agreement']:>8.3f}{k:>8}")
     print()
     t = summary["timing"]
-    print(f"Wall clock         : {t['run_wall_seconds']}s total, "
-          f"{t['mean_wall_seconds_per_contract']}s/contract")
+    print(f"Wall clock         : {t['sum_per_call_wall_seconds']}s over all calls, "
+          f"{t['mean_wall_seconds_per_contract']}s/contract"
+          + ("  (run was resumed; totals include earlier sessions)" if resumed else ""))
     print(f"API time (CLI)     : {t['sum_api_duration_ms']/1000:.1f}s")
     print(f"Tokens             : {totals['total_tokens']} total "
           f"(in {totals['input_tokens']}, out {totals['output_tokens']}, "
