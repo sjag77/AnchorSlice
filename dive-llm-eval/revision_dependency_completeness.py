@@ -51,7 +51,7 @@ def analyse(src, lines_1based):
     L = r['lines']
     if 'too small to slice' in S.render(src, '').split('\n', 1)[0]:
         return None                               # whole file sent: trivially complete
-    kept = set(r['header'])
+    kept = set(r['header']) | set(r.get('context', []))
     for a, b, _t, fs in r['blocks']:
         kept.update(range(a, b + 1)); kept.add(fs)
     fns, mods, defs, state = structure(L)
@@ -106,7 +106,7 @@ def main():
         src = open(os.path.join(root, e['path']), errors='ignore').read()
         lines = [n for v in e['vulnerabilities'] for n in v['lines']]
         r = S.slice_source(src); L = r['lines']
-        kept = set(r['header'])
+        kept = set(r['header']) | set(r.get('context', []))
         for a, b, _t, fs in r['blocks']:
             kept.update(range(a, b + 1)); kept.add(fs)
         fns, mods, defs, state = structure(L)

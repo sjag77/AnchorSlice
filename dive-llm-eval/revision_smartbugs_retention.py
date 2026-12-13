@@ -29,7 +29,7 @@ def analyse(src, cap=10, pad=2):
     L = r['lines']
     rendered = S.render(src, '', cap, pad)
     whole = (not FORCE) and 'too small to slice' in rendered.split('\n', 1)[0]
-    kept, tagged = set(r['header']), defaultdict(set)
+    kept, tagged = set(r['header']) | set(r.get('context', [])), defaultdict(set)
     for a, b, tags, fs in r['blocks']:
         kept.update(range(a, b + 1)); kept.add(fs)
         for k in range(a, b + 1):

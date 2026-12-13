@@ -71,7 +71,7 @@ def main():
             r = S.slice_source(src)
             rendered = S.render(src, '')
             whole = (not a.force) and 'too small to slice' in rendered.split('\n', 1)[0]
-            kept, tagged = set(r['header']), defaultdict(set)
+            kept, tagged = set(r['header']) | set(r.get('context', [])), defaultdict(set)
             for x, y, tags, fs in r['blocks']:
                 kept.update(range(x, y + 1)); kept.add(fs)
                 for k in range(x, y + 1):

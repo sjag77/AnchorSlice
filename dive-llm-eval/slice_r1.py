@@ -12,6 +12,11 @@ except for two changes, both prompted by the statement-level validation:
         one of its functions is identical (modulo layout) to a function in some
         OpenZeppelin release (data/external/oz_reference.json). Modified
         implementations that reuse a standard name are sliced like any other code.
+  R1-c  one-hop dependency closure (CLOSURE=True): state variables of contract,
+        interface or struct type are kept with the other declarations; for every
+        retained block, the signature of each same-file function it calls and the
+        definition of each modifier applied to its enclosing function are kept too
+        (a modifier body longer than the window cap is reduced to its signature).
 
 Original description follows.
 
@@ -281,19 +286,70 @@ def slice_source(src, cap=10, pad=2):
         in_fn.update(range(fs, fe + 1))
     boiler_head = {a for a, _b, _n, isb in spans if isb}
     header = [k for k, l in enumerate(lines)
-              if DECL.match(l) and not FN.search(l)
+              if (DECL.match(l) or (CLOSURE and CUSTOM_DECL.match(l)
+                                    and CUSTOM_DECL.match(l).group(1) not in _NOT_TYPE))
+              and not FN.search(l)
               and k not in collapsed and k not in in_fn and k not in boiler_head]
+    context = closure(lines, blocks, collapsed, cap) if CLOSURE else []
     return {'lines': lines, 'spans': spans, 'collapsed': collapsed,
-            'header': header,
+            'header': header, 'context': context,
             'blocks': [(a, b, sorted(t), fs) for a, b, t, fs in blocks]}
+
+def kept_lines(r):
+    """every source line (0-based) that appears in the rendered slice"""
+    kept = set(r['header']) | set(r.get('context', []))
+    for a, b, _t, fs in r['blocks']:
+        kept.update(range(a, b + 1))
+        kept.add(fs)
+    return kept
+
+# ------------------------------------------------------ R1-c dependency closure ---
+CLOSURE = os.environ.get('ANCHORSLICE_CLOSURE', '1') == '1'   # 0 = ablation without R1-c
+CUSTOM_DECL = re.compile(r'^\s*([A-Za-z_]\w*)(\.\w+)?(\[\w*\])*\s+'
+                         r'((public|private|internal|constant|immutable|override)\s+)*'
+                         r'[A-Za-z_]\w*\s*(=|;)')
+_NOT_TYPE = {'return', 'emit', 'delete', 'revert', 'require', 'assert', 'else', 'new',
+             'using', 'import', 'pragma', 'event', 'error'}
+
+def _sig_span(lines, fs, fe, limit=4):
+    """lines of a function's signature: up to and including the line with '{' or ';'"""
+    j = fs
+    while j < min(fe, fs + limit - 1) and '{' not in lines[j] and ';' not in lines[j]:
+        j += 1
+    return range(fs, j + 1)
+
+def closure(lines, blocks, collapsed, cap):
+    fns = [(fs, fe, sig) for fs, fe, sig in functions(lines) if fs not in collapsed]
+    defs, mods = {}, {}
+    for fs, fe, sig in fns:
+        m = re.match(r'\s*(function|modifier)\s+(\w+)', sig)
+        if m:
+            (mods if m.group(1) == 'modifier' else defs).setdefault(m.group(2), (fs, fe))
+    ctx, seen_fn = set(), set()
+    for a, b, _t, fs in blocks:
+        for k in range(a, b + 1):
+            for name in re.findall(r'\b([A-Za-z_]\w*)\s*\(', lines[k]):
+                if name in defs and defs[name][0] != fs:
+                    ctx.update(_sig_span(lines, *defs[name]))
+        if fs in seen_fn:
+            continue
+        seen_fn.add(fs)
+        enc = next(((x, y, sig) for x, y, sig in fns if x == fs), None)
+        if not enc:
+            continue
+        head = enc[2].split('{')[0]
+        for name in set(re.findall(r'\b([A-Za-z_]\w*)\b', head)) & set(mods):
+            x, y = mods[name]
+            ctx.update(range(x, y + 1) if y - x + 1 <= cap else _sig_span(lines, x, y))
+    covered = set()
+    for a, b, _t, fs in blocks:
+        covered.update(range(a, b + 1)); covered.add(fs)
+    return sorted(ctx - covered)
 
 def render(src, contract_id='', cap=10, pad=2):
     r = slice_source(src, cap, pad)
     L, blocks = r['lines'], r['blocks']
-    kept = set(r['header'])
-    for a, b, _t, fs in blocks:
-        kept.update(range(a, b + 1))
-        kept.add(fs)
+    kept = kept_lines(r)
 
     out = []
     for a, _b, name, is_boiler in r['spans']:
@@ -301,6 +357,15 @@ def render(src, contract_id='', cap=10, pad=2):
             out.append(f'// [standard {name} omitted - unmodified reference implementation]')
     out.append('// --- DECLARATIONS ---')
     out += [L[k] for k in sorted(r['header']) if L[k].strip()]
+    if r.get('context'):
+        out.append('// --- CALLED FUNCTIONS AND APPLIED MODIFIERS (context) ---')
+        prev = None
+        for k in r['context']:
+            if prev is not None and k != prev + 1:
+                out.append('    // ...')
+            if L[k].strip():
+                out.append(L[k])
+            prev = k
 
     for n, (a, b, tags, fs) in enumerate(blocks, 1):
         out.append('')
