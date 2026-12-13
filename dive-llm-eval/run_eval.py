@@ -22,6 +22,7 @@ Usage:
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -364,6 +365,24 @@ may still mark it 1 if the code you can see clearly shows it.
 Omitted code contained no anchor for any category. Do not speculate about it."""
 
 
+
+# A usage limit or an expired login must stop the run instead of being recorded as a
+# failed contract: the contract is then retried when the run is resumed.
+EXIT_LIMIT, EXIT_AUTH = 75, 76
+_LIMIT = re.compile(r"usage limit|rate.?limit|limit reached|hit your limit|limit will reset|"
+                    r"resets? (at|in)|too many requests|\b429\b|quota|overloaded|\b529\b", re.I)
+_AUTH = re.compile(r"authenticat|oauth|not logged in|please log ?in|invalid api key|credential", re.I)
+
+def service_stop(envelope, err):
+    text = err or ""
+    if envelope and envelope.get("is_error"):
+        text += " " + str(envelope.get("result", ""))
+    if _AUTH.search(text):
+        return EXIT_AUTH, text.strip()[:300]
+    if _LIMIT.search(text):
+        return EXIT_LIMIT, text.strip()[:300]
+    return None, None
+
 def build_prompt(sample, sliced=False, preamble=SLICE_PREAMBLE):
     """A reduced input carries its reducer's preamble; a reducer whose PREAMBLE is None
     (e.g. comment removal only) is sent exactly like a complete source."""
@@ -514,6 +533,12 @@ def main():
         envelope, wall, err = call_claude(build_prompt(s, args.slice, preamble), args.model, args.effort,
                                           args.timeout, PROMPTS[args.prompt])
         total_wall += wall
+
+        code, why = service_stop(envelope, err)
+        if code:
+            print(f" STOPPED ({'usage limit' if code == EXIT_LIMIT else 'login'}): {why}", flush=True)
+            flush()
+            sys.exit(code)
 
         if envelope is None and not err:
             err = "CLI returned no JSON envelope"
