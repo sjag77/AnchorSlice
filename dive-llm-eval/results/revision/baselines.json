@@ -1,0 +1,21 @@
+{
+ "files": 300,
+ "results": {
+  "AnchorSlice": {
+   "raw": 2886845,
+   "size": 2402153,
+   "n": 452,
+   "ret": 428,
+   "ret50": 428,
+   "ret_content": 428
+  },
+  "LLMLingua-2": {
+   "raw": 2886845,
+   "size": 2098596,
+   "n": 452,
+   "ret": 131,
+   "ret50": 197,
+   "ret_content": 160
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "smartbugs": {
+  "findings": 216,
+  "step2_kept": 216,
+  "anchorslice_kept": 215
+ },
+ "dappscan": {
+  "findings": 866,
+  "step2_kept": 860,
+  "anchorslice_kept": 810
+ }
+}

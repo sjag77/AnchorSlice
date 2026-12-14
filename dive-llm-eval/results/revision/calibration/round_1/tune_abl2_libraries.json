@@ -1,0 +1,572 @@
+{
+  "summary": {
+    "model": "claude-opus-5",
+    "effort": "high",
+    "prompt_variant": "calibrated5",
+    "sliced": true,
+    "contracts_evaluated": 8,
+    "contracts_failed": 0,
+    "exact_match_all_8": 1,
+    "label_agreement": 0.8125,
+    "hamming_loss": 0.1875,
+    "per_category": {
+      "Reentrancy": {
+        "tp": 6,
+        "tn": 1,
+        "fp": 1,
+        "fn": 0,
+        "dive_positives": 6,
+        "llm_positives": 7,
+        "agreement": 0.875,
+        "precision_vs_dive": 0.8571,
+        "recall_vs_dive": 1.0,
+        "f1_vs_dive": 0.9231,
+        "cohens_kappa": 0.6
+      },
+      "Access Control": {
+        "tp": 6,
+        "tn": 0,
+        "fp": 0,
+        "fn": 2,
+        "dive_positives": 8,
+        "llm_positives": 6,
+        "agreement": 0.75,
+        "precision_vs_dive": 1.0,
+        "recall_vs_dive": 0.75,
+        "f1_vs_dive": 0.8571,
+        "cohens_kappa": 0.0
+      },
+      "Arithmetic": {
+        "tp": 3,
+        "tn": 0,
+        "fp": 4,
+        "fn": 1,
+        "dive_positives": 4,
+        "llm_positives": 7,
+        "agreement": 0.375,
+        "precision_vs_dive": 0.4286,
+        "recall_vs_dive": 0.75,
+        "f1_vs_dive": 0.5455,
+        "cohens_kappa": -0.25
+      },
+      "Unchecked Return Values": {
+        "tp": 3,
+        "tn": 4,
+        "fp": 0,
+        "fn": 1,
+        "dive_positives": 4,
+        "llm_positives": 3,
+        "agreement": 0.875,
+        "precision_vs_dive": 1.0,
+        "recall_vs_dive": 0.75,
+        "f1_vs_dive": 0.8571,
+        "cohens_kappa": 0.75
+      },
+      "DoS": {
+        "tp": 1,
+        "tn": 6,
+        "fp": 1,
+        "fn": 0,
+        "dive_positives": 1,
+        "llm_positives": 2,
+        "agreement": 0.875,
+        "precision_vs_dive": 0.5,
+        "recall_vs_dive": 1.0,
+        "f1_vs_dive": 0.6667,
+        "cohens_kappa": 0.6
+      },
+      "Bad Randomness": {
+        "tp": 0,
+        "tn": 8,
+        "fp": 0,
+        "fn": 0,
+        "dive_positives": 0,
+        "llm_positives": 0,
+        "agreement": 1.0,
+        "precision_vs_dive": null,
+        "recall_vs_dive": null,
+        "f1_vs_dive": null,
+        "cohens_kappa": null
+      },
+      "Front Running": {
+        "tp": 0,
+        "tn": 6,
+        "fp": 1,
+        "fn": 1,
+        "dive_positives": 1,
+        "llm_positives": 1,
+        "agreement": 0.75,
+        "precision_vs_dive": 0.0,
+        "recall_vs_dive": 0.0,
+        "f1_vs_dive": 0.0,
+        "cohens_kappa": -0.1429
+      },
+      "Time manipulation": {
+        "tp": 2,
+        "tn": 6,
+        "fp": 0,
+        "fn": 0,
+        "dive_positives": 2,
+        "llm_positives": 2,
+        "agreement": 1.0,
+        "precision_vs_dive": 1.0,
+        "recall_vs_dive": 1.0,
+        "f1_vs_dive": 1.0,
+        "cohens_kappa": 1.0
+      }
+    },
+    "timing": {
+      "run_wall_seconds": 129.68,
+      "resumed": false,
+      "sum_per_call_wall_seconds": 129.68,
+      "sum_cli_duration_ms": 121005,
+      "sum_api_duration_ms": 113370,
+      "mean_wall_seconds_per_contract": 16.21
+    },
+    "tokens": {
+      "input_tokens": 16,
+      "output_tokens": 8133,
+      "cache_creation_input_tokens": 16030,
+      "cache_read_input_tokens": 30040,
+      "total_tokens": 54219
+    },
+    "cost_usd": 0.3787
+  },
+  "records": [
+    {
+      "contractID": "15516",
+      "source_chars": 24329,
+      "truncated": false,
+      "ground_truth": {
+        "Reentrancy": 0,
+        "Access Control": 1,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 0,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "prediction": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 0,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "confidence": {
+        "Reentrancy": 0.55,
+        "Access Control": 0.55,
+        "Arithmetic": 0.7,
+        "Unchecked Return Values": 0.1,
+        "DoS": 0.4,
+        "Bad Randomness": 0.02,
+        "Front Running": 0.12,
+        "Time manipulation": 0.03
+      },
+      "reasons": {
+        "Reentrancy": "createPair() makes external calls into the Uniswap router/factory and only afterwards writes the UniPair state variable, so control is handed out before bookkeeping is settled.",
+        "Access Control": "Ownership is held in a bare _owner field with a hand-rolled onlyOwner that lacks zero-address protection (renounceOwnership can permanently zero it), and owner alone can toggle trading and redirect pair state.",
+        "Arithmetic": "Fee computation (amount/100)*tax divides before multiplying, truncating small amounts to a zero fee."
+      },
+      "agreement": 7,
+      "wall_seconds": 20.82,
+      "cli_duration_ms": 19580,
+      "api_duration_ms": 18858,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 1334,
+        "cache_creation_input_tokens": 1712,
+        "cache_read_input_tokens": 3755,
+        "total_tokens": 6803
+      },
+      "cost_usd": 0.0523575,
+      "num_turns": 2,
+      "session_id": "0d3c73a8-ae1d-4027-ba3a-ea9ddb1cca84"
+    },
+    {
+      "contractID": "15223",
+      "source_chars": 4221,
+      "truncated": false,
+      "ground_truth": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 0,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 1
+      },
+      "prediction": {
+        "Reentrancy": 1,
+        "Access Control": 0,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 0,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 1
+      },
+      "confidence": {
+        "Reentrancy": 0.68,
+        "Access Control": 0.4,
+        "Arithmetic": 0.6,
+        "Unchecked Return Values": 0.8500000000000001,
+        "DoS": 0.9,
+        "Bad Randomness": 0.97,
+        "Front Running": 0.93,
+        "Time manipulation": 0.92
+      },
+      "reasons": {
+        "Reentrancy": "claim() and createLock() call into an arbitrary owner-supplied ERC20 token contract and then emit events / continue after the external call returns.",
+        "Arithmetic": "getClaimableAmount divides before multiplying (timePassedRatio = elapsed*1e18/duration then amount*ratio/1e18), truncating the claimable amount.",
+        "Time manipulation": "block.timestamp gates the vesting window and directly determines the payout amount in getClaimableAmount."
+      },
+      "agreement": 7,
+      "wall_seconds": 14.62,
+      "cli_duration_ms": 13555,
+      "api_duration_ms": 12548,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 860,
+        "cache_creation_input_tokens": 2145,
+        "cache_read_input_tokens": 3755,
+        "total_tokens": 6762
+      },
+      "cost_usd": 0.0448375,
+      "num_turns": 2,
+      "session_id": "8982c236-a97f-45a3-99fe-353a7dd687cc"
+    },
+    {
+      "contractID": "12370",
+      "source_chars": 16642,
+      "truncated": false,
+      "ground_truth": {
+        "Reentrancy": 0,
+        "Access Control": 1,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 0,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "prediction": {
+        "Reentrancy": 0,
+        "Access Control": 0,
+        "Arithmetic": 0,
+        "Unchecked Return Values": 0,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "confidence": {
+        "Reentrancy": 0.04,
+        "Access Control": 0.12,
+        "Arithmetic": 0.15,
+        "Unchecked Return Values": 0.03,
+        "DoS": 0.03,
+        "Bad Randomness": 0.01,
+        "Front Running": 0.15,
+        "Time manipulation": 0.02
+      },
+      "reasons": {},
+      "agreement": 6,
+      "wall_seconds": 10.55,
+      "cli_duration_ms": 9491,
+      "api_duration_ms": 8544,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 609,
+        "cache_creation_input_tokens": 987,
+        "cache_read_input_tokens": 3755,
+        "total_tokens": 5353
+      },
+      "cost_usd": 0.0269825,
+      "num_turns": 2,
+      "session_id": "8e024551-3b0b-4f4d-bdf5-5a9b20123cfa"
+    },
+    {
+      "contractID": "4602",
+      "source_chars": 7406,
+      "truncated": false,
+      "ground_truth": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 0,
+        "Unchecked Return Values": 1,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "prediction": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 1,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "confidence": {
+        "Reentrancy": 0.55,
+        "Access Control": 0.9,
+        "Arithmetic": 0.9,
+        "Unchecked Return Values": 0.9,
+        "DoS": 0.8,
+        "Bad Randomness": 0.85,
+        "Front Running": 0.7,
+        "Time manipulation": 0.9
+      },
+      "reasons": {
+        "Reentrancy": "approveAndCall performs a raw .call into a caller-supplied spender address with no reentrancy guard, allowing re-entry into transfer/approve state before the flow completes.",
+        "Access Control": "The intended constructor is a plain public function (SCARABToken1) with no authorization, so anyone can call it to mint 1e15 tokens to themselves and reset totalSupply/metadata.",
+        "Arithmetic": "solc 0.4 without SafeMath: balances/allowed/totalSupply use raw +=/-= (e.g. balances[_to] += _value can overflow, burnFrom underflows totalSupply).",
+        "Unchecked Return Values": "approveAndCall uses a low-level _spender.call(...) with hand-built calldata, the classic unchecked/raw low-level call pattern."
+      },
+      "agreement": 7,
+      "wall_seconds": 18.39,
+      "cli_duration_ms": 17353,
+      "api_duration_ms": 16244,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 1107,
+        "cache_creation_input_tokens": 2051,
+        "cache_read_input_tokens": 3755,
+        "total_tokens": 6915
+      },
+      "cost_usd": 0.0500725,
+      "num_turns": 2,
+      "session_id": "a9ae8b33-bad9-428e-9f44-de31fdefcc67"
+    },
+    {
+      "contractID": "10662",
+      "source_chars": 6084,
+      "truncated": false,
+      "ground_truth": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 0,
+        "Unchecked Return Values": 1,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "prediction": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 1,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 1,
+        "Time manipulation": 0
+      },
+      "confidence": {
+        "Reentrancy": 0.8,
+        "Access Control": 0.55,
+        "Arithmetic": 0.9,
+        "Unchecked Return Values": 0.9,
+        "DoS": 0.8,
+        "Bad Randomness": 0.95,
+        "Front Running": 0.6,
+        "Time manipulation": 0.95
+      },
+      "reasons": {
+        "Reentrancy": "approveAndCall performs a low-level .call into an arbitrary _spender address after setting the allowance, handing control to untrusted code with no reentrancy guard.",
+        "Access Control": "approveAndCall lets any caller trigger an arbitrary low-level call from the token contract to a caller-supplied address with caller-supplied data, an unguarded arbitrary-call path.",
+        "Arithmetic": "solc 0.4.16 with no SafeMath: balances[_to] += _value and balances[_from] -= _value in transfer/transferFrom can overflow/underflow.",
+        "Unchecked Return Values": "The contract uses a raw low-level _spender.call(...) in approveAndCall.",
+        "Front Running": "Classic ERC20 approve/allowance race: a spender can front-run an allowance change and spend both old and new amounts."
+      },
+      "agreement": 6,
+      "wall_seconds": 14.31,
+      "cli_duration_ms": 13267,
+      "api_duration_ms": 12357,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 901,
+        "cache_creation_input_tokens": 1757,
+        "cache_read_input_tokens": 3755,
+        "total_tokens": 6415
+      },
+      "cost_usd": 0.041982500000000006,
+      "num_turns": 2,
+      "session_id": "e51c2ec9-ddf4-480b-ae2d-117b477128f3"
+    },
+    {
+      "contractID": "17964",
+      "source_chars": 7672,
+      "truncated": false,
+      "ground_truth": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 0,
+        "Unchecked Return Values": 1,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "prediction": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 1,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "confidence": {
+        "Reentrancy": 0.85,
+        "Access Control": 0.7,
+        "Arithmetic": 0.92,
+        "Unchecked Return Values": 0.93,
+        "DoS": 0.2,
+        "Bad Randomness": 0.03,
+        "Front Running": 0.2,
+        "Time manipulation": 0.03
+      },
+      "reasons": {
+        "Reentrancy": "approveAndCall performs a low-level .call into a caller-supplied spender with state/return handling afterwards, and the payable fallback transfers ETH to fundsWallet after balance updates and event emission.",
+        "Access Control": "approveAndCall lets anyone trigger an arbitrary external call from the contract, and no function has any caller authorization gate (fundsWallet is set only in the constructor with no checks).",
+        "Arithmetic": "Solidity 0.4 with no SafeMath: msg.value * unitsOneEthCanBuy can overflow and balances use raw += / -= on user-influenced values.",
+        "Unchecked Return Values": "Contains a raw low-level `_spender.call(...)` in approveAndCall (and token transfer functions return false rather than reverting)."
+      },
+      "agreement": 7,
+      "wall_seconds": 16.57,
+      "cli_duration_ms": 15455,
+      "api_duration_ms": 14621,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 1027,
+        "cache_creation_input_tokens": 1993,
+        "cache_read_input_tokens": 3755,
+        "total_tokens": 6777
+      },
+      "cost_usd": 0.04749249999999999,
+      "num_turns": 2,
+      "session_id": "917cf75c-1567-4678-8a70-4344440f1952"
+    },
+    {
+      "contractID": "2958",
+      "source_chars": 14145,
+      "truncated": false,
+      "ground_truth": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 0,
+        "DoS": 1,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "prediction": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 0,
+        "DoS": 1,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 0
+      },
+      "confidence": {
+        "Reentrancy": 0.85,
+        "Access Control": 0.6,
+        "Arithmetic": 0.85,
+        "Unchecked Return Values": 0.12,
+        "DoS": 0.8,
+        "Bad Randomness": 0.02,
+        "Front Running": 0.2,
+        "Time manipulation": 0.03
+      },
+      "reasons": {
+        "Reentrancy": "purchaseSharesOfArtwork sends ether to msg.sender and to each shareholder before updating _shares/_purchases and emitting the event, so callee regains control before bookkeeping is settled.",
+        "Access Control": "Uses require(msg.sender == tx.origin) as a caller gate, and dev address is set once with no zero-check or transfer path; tx.origin-based authorization is phishable.",
+        "Arithmetic": "solc 0.4.18 with no SafeMath: price and share computations like (prices[0] * (100 + totalShares))/100 and (purchases+1)*(purchases+2)/2 can overflow and divisions truncate payouts.",
+        "DoS": "Payout loop iterates over the unbounded _shareholders array performing .transfer to each, so one reverting or gas-heavy shareholder (or a long list) blocks all future purchases."
+      },
+      "agreement": 8,
+      "wall_seconds": 14.05,
+      "cli_duration_ms": 12984,
+      "api_duration_ms": 11821,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 884,
+        "cache_creation_input_tokens": 3289,
+        "cache_read_input_tokens": 3755,
+        "total_tokens": 7930
+      },
+      "cost_usd": 0.0568775,
+      "num_turns": 2,
+      "session_id": "bccd4701-2302-44ea-a3a5-9c18d8a5dfc4"
+    },
+    {
+      "contractID": "184",
+      "source_chars": 4266,
+      "truncated": false,
+      "ground_truth": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 0,
+        "Unchecked Return Values": 1,
+        "DoS": 0,
+        "Bad Randomness": 0,
+        "Front Running": 1,
+        "Time manipulation": 1
+      },
+      "prediction": {
+        "Reentrancy": 1,
+        "Access Control": 1,
+        "Arithmetic": 1,
+        "Unchecked Return Values": 0,
+        "DoS": 1,
+        "Bad Randomness": 0,
+        "Front Running": 0,
+        "Time manipulation": 1
+      },
+      "confidence": {
+        "Reentrancy": 0.72,
+        "Access Control": 0.63,
+        "Arithmetic": 0.88,
+        "Unchecked Return Values": 0.5,
+        "DoS": 0.62,
+        "Bad Randomness": 0.95,
+        "Front Running": 0.88,
+        "Time manipulation": 0.78
+      },
+      "reasons": {
+        "Reentrancy": "appendEarlyPurchase does purchaser.send(refund) and only afterwards pushes to earlyPurchases and increments totalEarlyPurchaseRaised, so bookkeeping follows the external call.",
+        "Access Control": "transferOwnership sets owner with no zero-address check, and setup/closeEarlyPurchase lack sanity gates; closeEarlyPurchase has no return value while altering state.",
+        "Arithmetic": "solc 0.4.7 with no SafeMath: totalEarlyPurchaseRaised + amount, WEI_MAXIMUM_EARLYPURCHASE - totalEarlyPurchaseRaised and amount += on caller-supplied msg.value can overflow/underflow.",
+        "DoS": "withdraw/withdrawAll use the if(!owner.send(...)) throw push-payment shape, and purchasedAmountBy loops over an unbounded storage array that anyone can grow.",
+        "Time manipulation": "now/block.timestamp gates the purchase term (purchasedAt > now check) and sets earlyPurchaseClosedAt, deciding eligibility for the early-purchase allocation."
+      },
+      "agreement": 4,
+      "wall_seconds": 20.37,
+      "cli_duration_ms": 19320,
+      "api_duration_ms": 18377,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 1411,
+        "cache_creation_input_tokens": 2096,
+        "cache_read_input_tokens": 3755,
+        "total_tokens": 7264
+      },
+      "cost_usd": 0.05812250000000001,
+      "num_turns": 2,
+      "session_id": "f95671c2-bf02-4fdb-a54d-3da7f97c4cf6"
+    }
+  ]
+}

@@ -7,8 +7,10 @@ their vulnerable statement:
   AnchorSlice        revised slicer, every file forced through slicing
   LLMLingua-2        task-agnostic prompt compression (xlm-roberta-large, MeetingBank),
                      at the token rate AnchorSlice reaches on the same file
-A statement counts as retained only if all of its words survive (for LLMLingua-2,
-which keeps or drops individual words, a 50%-of-words criterion is also reported).
+LLMLingua-2 keeps or drops individual words, so for it a statement is scored three
+ways: every word kept; every word except pure punctuation ( ; { } ( ) , [ ] ) kept
+(the main measure); at least half of its words kept. AnchorSlice keeps whole lines,
+so the three coincide for it.
 
 Run with the isolated environment that holds torch / llmlingua:
     data/external/venv-llmlingua/bin/python revision_baselines.py [--files 300]
@@ -67,13 +69,15 @@ def main():
                                 use_llmlingua2=True, device_map='cpu')
     res = {k: {'raw': 0, 'size': 0, 'n': 0, 'ret': 0, 'ret50': 0}
            for k in ('AnchorSlice', 'LLMLingua-2')}
+    for d in res.values():
+        d['ret_content'] = 0
     t0 = time.time()
     for fi, (src, items) in enumerate(files):
         L = S.strip_comments(src).split('\n')
         bare = '\n'.join(l for l in L if l.strip())
         kept_a, size_a = anchorslice(src)
         rate = min(1.0, size_a / max(len(bare), 1))
-        outs = {'AnchorSlice': (kept_a, size_a, None)}
+        outs = {'AnchorSlice': (kept_a, size_a, None, None)}
         if comp is not None:
             # compress line by line so every word keeps its line of origin
             nz = [k for k, l in enumerate(L) if l.strip()]
@@ -82,6 +86,7 @@ def main():
             labelled = r['fn_labeled_original_prompt']
             # entries "word label" joined by "\t\t|\t\t"; the forced newline is its own word
             line_i, frac = 0, {k: [0, 0] for k in nz}
+            content = {k: [0, 0] for k in nz}
             for entry in labelled.split('\t\t|\t\t'):
                 if ' ' not in entry:
                     continue
@@ -92,24 +97,29 @@ def main():
                 if not word.strip() or line_i >= len(nz):
                     continue
                 frac[nz[line_i]][0] += lab == '1'; frac[nz[line_i]][1] += 1
+                if word.strip(';{}(),[] '):
+                    content[nz[line_i]][0] += lab == '1'; content[nz[line_i]][1] += 1
             full = {k for k, (x, n) in frac.items() if n and x == n}
             half = {k for k, (x, n) in frac.items() if n and x / n >= 0.5}
-            outs['LLMLingua-2'] = (full, len(r['compressed_prompt']), half)
-        for name, (kept, size, half) in outs.items():
+            cont = {k for k, (x, n) in content.items() if n and x == n}
+            outs['LLMLingua-2'] = (full, len(r['compressed_prompt']), half, cont)
+        for name, (kept, size, half, cont) in outs.items():
             d = res[name]
             d['raw'] += len(bare); d['size'] += size
             for lines in items:
                 d['n'] += 1
                 d['ret'] += any(x - 1 in kept for x in lines)
                 d['ret50'] += any(x - 1 in (half if half is not None else kept) for x in lines)
+                d['ret_content'] += any(x - 1 in (cont if cont is not None else kept) for x in lines)
         if comp is not None and fi % 25 == 24:
             print(f'  {fi+1} files, {time.time()-t0:.0f}s', flush=True)
     print(f'\n{len(files)} DAppSCAN files, {res["AnchorSlice"]["n"]} audited findings')
-    print(f'{"method":18s}{"size":>8s}{"statement retained":>21s}{"(>=50% of words)":>18s}')
+    print(f'{"method":14s}{"size":>8s}{"all words":>11s}{"all but punctuation":>21s}{">=50% words":>13s}')
     for k, d in res.items():
         if not d['n']:
             continue
-        print(f'{k:18s}{d["size"]/d["raw"]:8.1%}{d["ret"]/d["n"]:21.3f}{d["ret50"]/d["n"]:18.3f}')
+        print(f'{k:14s}{d["size"]/d["raw"]:8.1%}{d["ret"]/d["n"]:11.3f}{d["ret_content"]/d["n"]:21.3f}'
+              f'{d["ret50"]/d["n"]:13.3f}')
     json.dump({'files': len(files), 'results': res}, open(OUT, 'w'), indent=1)
 
 

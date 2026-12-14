@@ -18,9 +18,15 @@ SAMPLES = os.path.join(HERE, 'results', 'exp200', 'samples_200.json')
 MODEL = 'claude-opus-5'
 QUEUES = {
     'ablation': [('step2_libraries', 'abl2_libraries'),
-                 ('step4_anchorslice', 'slice_r1'),
-                 ('step3_notags', 'abl3_notags'),
-                 ('step1_comments', 'abl1_comments')],
+                 ('step4_anchorslice', 'slice_r2')],   # steps 3 and 1 dropped by the user 2026-12-13
+    # repeated runs (Reviewers 1, 2): runs 2 and 3 of both arms, interleaved so that a partial
+    # queue still yields balanced pairs; run 1 is results/revision/ablation/step{2,4}_*.json
+    'repeats': [('cleanup_run2', 'abl2_libraries'), ('anchorslice_run2', 'slice_r2'),
+                ('cleanup_run3', 'abl2_libraries'), ('anchorslice_run3', 'slice_r2')],
+    # detection on human-annotated SmartBugs-curated (Reviewers 1-3); mod None = complete source
+    'humanaudited': [('smartbugs_armB', None, 'results/revision/humanaudited/smartbugs_samples.json'),
+                     ('smartbugs_cleanup', 'abl2_libraries', 'results/revision/humanaudited/smartbugs_samples.json'),
+                     ('smartbugs_anchorslice', 'slice_r2', 'results/revision/humanaudited/smartbugs_samples.json')],
 }
 PROBE_EVERY = 15 * 60
 
@@ -44,19 +50,21 @@ def probe():
         return False, str(e)[:160]
 
 
-def finished(out):
+def finished(out, n=200):
     if not os.path.exists(out):
         return False
     j = json.load(open(out))
-    return 'summary' in j and j['summary'].get('contracts_evaluated', 0) + j['summary'].get('contracts_failed', 0) >= 200
+    return 'summary' in j and j['summary'].get('contracts_evaluated', 0) + j['summary'].get('contracts_failed', 0) >= n
 
 
-def run_one(name, mod, outdir, qlog):
+def run_one(name, mod, outdir, qlog, samples=None):
     out = os.path.join(outdir, name + '.json')
     slog = os.path.join(outdir, name + '.log')
-    cmd = [sys.executable, os.path.join(HERE, 'run_eval.py'), '--samples', SAMPLES, '--out', out,
-           '--model', MODEL, '--prompt', 'calibrated5', '--slice', '--slicer', mod, '--resume']
-    while not finished(out):
+    samples = os.path.join(HERE, samples) if samples else SAMPLES
+    n = len(json.load(open(samples))['samples'])
+    cmd = [sys.executable, os.path.join(HERE, 'run_eval.py'), '--samples', samples, '--out', out,
+           '--model', MODEL, '--prompt', 'calibrated5', '--resume'] + (['--slice', '--slicer', mod] if mod else [])
+    while not finished(out, n):
         log(qlog, f'{name}: running')
         done = agree = 0
         with open(slog, 'a') as lf:
@@ -98,10 +106,10 @@ def run_one(name, mod, outdir, qlog):
         setattr(run_one, f'retried_{name}', True)
         log(qlog, f'{name}: {failed} contracts failed; retrying them once')
         os.replace(out, out + '.partial')          # run_eval resumes from the checkpoint
-        return run_one(name, mod, outdir, qlog)
+        return run_one(name, mod, outdir, qlog, samples)
     log(qlog, f"{name}: DONE - agreement {s['label_agreement']}, failed {failed}, "
               f"tokens {s['tokens']['total_tokens']:,}, cost ${s['cost_usd']:.2f}")
-    if failed > 10:
+    if failed > 0.05 * n:
         log(qlog, f'{name}: more than 5% of contracts failed - stopping the queue for review')
         sys.exit(3)
 
@@ -111,14 +119,14 @@ def main():
     outdir = os.path.join(HERE, 'results', 'revision', q)
     os.makedirs(outdir, exist_ok=True)
     qlog = os.path.join(outdir, 'queue.log')
-    log(qlog, f'QUEUE {q}: ' + ', '.join(n for n, _ in QUEUES[q]))
+    log(qlog, f'QUEUE {q}: ' + ', '.join(e[0] for e in QUEUES[q]))
     ok, msg = probe()
     if not ok:
         log(qlog, f'pre-check failed: {msg}')
         sys.exit(2)
     log(qlog, f'pre-check ok: model {MODEL} answers')
-    for name, mod in QUEUES[q]:
-        run_one(name, mod, outdir, qlog)
+    for name, mod, *rest in QUEUES[q]:
+        run_one(name, mod, outdir, qlog, rest[0] if rest else None)
     log(qlog, f'QUEUE {q}: ALL DONE')
 
 

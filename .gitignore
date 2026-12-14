@@ -35,3 +35,8 @@ proposal/
 # external datasets and reference repos (re-fetchable); keep only the derived reference set
 dive-llm-eval/data/external/*
 !dive-llm-eval/data/external/oz_reference.json
+
+# Manuscript archives (unpublished -- never commit)
+manuscript*.zip
+*.pages
+sync_to_desktop.sh

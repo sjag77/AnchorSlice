@@ -3,7 +3,7 @@
 
 Serves a page on localhost that refreshes every 5 s from the run checkpoints of
 results/revision/ablation/: progress per step, every contract as it completes, and
-running micro/macro F1 against Arm B on the same contracts. Read-only.
+running micro/macro F1 against the complete source on the same contracts. Read-only.
 """
 import json, os, sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -93,7 +93,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .legend span{display:inline-block;margin-right:10px;font-size:12px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 </style></head><body><main>
 <h1>Ablation runs — live</h1>
-<div class="sub">Decision rules fixed, only the input changes. Each step is compared with Arm B (complete source) on the same contracts. Refreshes every 5 s.
+<div class="sub">Decision rules fixed, only the input changes. Each step is compared with the complete source under the same decision rules, on the same contracts. Refreshes every 5 s.
 <span class="legend"><span><i class="tp"></i>found</span><span><i class="fn"></i>missed</span><span><i class="fp"></i>false alarm</span><span><i class="tn"></i>correct no</span></span></div>
 <div class="grid" id="g"></div><pre id="log"></pre></main>
 <script>
@@ -103,7 +103,7 @@ async function tick(){
  try{const r=await fetch('/data');const j=await r.json();
  document.getElementById('g').innerHTML=j.steps.map(s=>`<div class="card"><h2>${s.name}</h2>
  <div>${s.n} / 200 contracts</div><div class="bar"><i style="width:${s.n/2}%"></i></div>
- ${s.n?`<table><tr><th></th><th>this step</th><th>Arm B</th><th>Δ</th></tr>
+ ${s.n?`<table><tr><th></th><th>this step</th><th>complete source</th><th>Δ</th></tr>
  <tr><td>micro F1</td><td>${f(s.mine.micro)}</td><td>${f(s.base.micro)}</td><td>${delta(s.mine.micro,s.base.micro)}</td></tr>
  <tr><td>macro F1</td><td>${f(s.mine.macro)}</td><td>${f(s.base.macro)}</td><td>${delta(s.mine.macro,s.base.macro)}</td></tr>
  <tr><td>agreement</td><td>${f(s.mine.agree)}</td><td>${f(s.base.agree)}</td><td>${delta(s.mine.agree,s.base.agree)}</td></tr>

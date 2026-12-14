@@ -1,0 +1,34 @@
+pre-slice: 84765 -> 28919 chars (34.1%) across 8 contracts
+
+[1/8] contract 15516 (24329 chars) ...   23.9s     7272 tok  agree 7/8
+[2/8] contract 15223 (4221 chars) ...   13.4s     7163 tok  agree 7/8
+[3/8] contract 12370 (16642 chars) ...   14.3s     6259 tok  agree 7/8
+[4/8] contract 4602 (7406 chars) ...   13.7s     6964 tok  agree 7/8
+[5/8] contract 10662 (6084 chars) ...   24.9s    14742 tok  agree 7/8
+[6/8] contract 17964 (7672 chars) ...   25.0s    15176 tok  agree 7/8
+[7/8] contract 2958 (14145 chars) ...   18.0s     8360 tok  agree 8/8
+[8/8] contract 184 (4266 chars) ...   26.9s    16200 tok  agree 5/8
+
+==========================================================================
+Model claude-opus-5 (effort=high, prompt=calibrated5) vs DIVE labels - 8 contracts
+==========================================================================
+Label agreement    : 0.8594  (55/64 label cells)
+Exact match (8/8)  : 1/8
+Hamming loss       : 0.1406
+
+category                 DIVE+  LLM+  TP  FP  FN   agree   kappa
+Reentrancy                   6     7   6   1   0   0.875   0.600
+Access Control               8     6   6   0   2   0.750   0.000
+Arithmetic                   4     8   4   4   0   0.500   0.000
+Unchecked Return Values      4     4   4   0   0   1.000   1.000
+DoS                          1     2   1   1   0   0.875   0.600
+Bad Randomness               0     0   0   0   0   1.000     n/a
+Front Running                1     0   0   0   1   0.875   0.000
+Time manipulation            2     2   2   0   0   1.000   1.000
+
+Wall clock         : 160.06s over all calls, 20.01s/contract
+API time (CLI)     : 138.9s
+Tokens             : 82136 total (in 22, out 10312, cache-write 23611, cache-read 48191)
+Cost               : $0.5181
+
+Full results -> results/revision/calibration/round_0/tune_slice_r1.json
