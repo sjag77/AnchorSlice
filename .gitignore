@@ -40,3 +40,4 @@ dive-llm-eval/data/external/*
 manuscript*.zip
 *.pages
 sync_to_desktop.sh
+dive-llm-eval/results/revision/*/queue.stdout
