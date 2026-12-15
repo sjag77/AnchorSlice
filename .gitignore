@@ -41,3 +41,6 @@ manuscript*.zip
 *.pages
 sync_to_desktop.sh
 dive-llm-eval/results/revision/*/queue.stdout
+
+# Manuscript renderings must never be published (supervisor rule)
+dive-llm-eval/results/exploration/legacy_docx_generator/
