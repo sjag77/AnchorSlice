@@ -20,6 +20,11 @@ STEPS = [('step2_libraries', '2 · comments + libraries'), ('step4_anchorslice',
 B = {r['contractID']: r for r in json.load(open(os.path.join(F, 'armB_full_cal5.json')))['records']}
 BLABEL = {}
 TITLE = 'Ablation runs'
+TOTAL = 200
+if QUEUE == 'humanaudited':     # SmartBugs-curated: recall of the human-annotated faults
+    TITLE = 'SmartBugs-curated (human-annotated)'
+    STEPS = [('smartbugs_anchorslice', 'AnchorSlice · SmartBugs-curated')]
+    TOTAL = len(json.load(open(os.path.join(D, 'smartbugs_samples.json')))['samples'])
 if QUEUE == 'repeats':          # each repeat is compared with run 1 of the same arm
     TITLE = 'Repeated runs'
     A1 = os.path.join(HERE, 'results', 'revision', 'ablation')
@@ -63,7 +68,7 @@ def data():
         recs = load(name)
         ids = [r['contractID'] for r in recs]
         mine = scores(recs)
-        Bs, blabel = (R1[name.split('_')[0]], 'run 1') if QUEUE == 'repeats' else (B, 'complete source')
+        Bs, blabel = (R1[name.split('_')[0]], 'run 1') if QUEUE == 'repeats' else ({}, '') if QUEUE == 'humanaudited' else (B, 'complete source')
         base = scores([Bs[i] for i in ids if i in Bs])
         n = len(recs)
         feed = []
@@ -74,10 +79,13 @@ def data():
                 cells.append([s, 'tp' if g and p else 'fp' if p else 'fn' if g else 'tn'])
             feed.append({'id': r['contractID'], 'agree': r['agreement'], 'tok': r['usage']['total_tokens'],
                          'sec': r['wall_seconds'], 'cells': cells})
-        out['steps'].append({'name': label, 'n': n, 'mine': mine, 'base': base,
+        g_ = sum(int(r['ground_truth'][c]) for r in recs for c in CATS)
+        f_ = sum(int(r['ground_truth'][c]) and int(r['prediction'].get(c, 0)) for r in recs for c in CATS)
+        out['steps'].append({'name': label, 'n': n, 'total': TOTAL, 'mine': mine, 'base': base,
+                             'recall': f_ / g_ if g_ else 0, 'found': f_, 'annot': g_,
                              'tok': sum(r['usage']['total_tokens'] for r in recs) / n if n else 0,
                              'cost': sum(r['cost_usd'] for r in recs) / n if n else 0,
-                             'btok': sum(Bs[i]['usage']['total_tokens'] for i in ids) / n if n else 0,
+                             'btok': sum(Bs[i]['usage']['total_tokens'] for i in ids if i in Bs) / n if n else 0,
                              'blabel': blabel,
                              'feed': feed})
     return out
@@ -114,7 +122,8 @@ function delta(a,b){const d=a-b;return `<span class="${d>=0?'up':'down'}">${d>=0
 async function tick(){
  try{const r=await fetch('/data');const j=await r.json();
  document.getElementById('g').innerHTML=j.steps.map(s=>`<div class="card"><h2>${s.name}</h2>
- <div>${s.n} / 200 contracts</div><div class="bar"><i style="width:${s.n/2}%"></i></div>
+ <div>${s.n} / ${s.total} contracts</div><div class="bar"><i style="width:${100*s.n/s.total}%"></i></div>
+ ${s.blabel===''&&s.n?`<div style="font-size:22px;margin:4px 0">recall of annotated faults <b>${f(s.recall)}</b> <span class="sub">(${s.found} / ${s.annot})</span></div>`:''}
  ${s.n?`<table><tr><th></th><th>this run</th><th>${s.blabel}</th><th>Δ</th></tr>
  <tr><td>micro F1</td><td>${f(s.mine.micro)}</td><td>${f(s.base.micro)}</td><td>${delta(s.mine.micro,s.base.micro)}</td></tr>
  <tr><td>macro F1</td><td>${f(s.mine.macro)}</td><td>${f(s.base.macro)}</td><td>${delta(s.mine.macro,s.base.macro)}</td></tr>

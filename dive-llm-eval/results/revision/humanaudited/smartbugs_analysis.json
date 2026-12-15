@@ -1,0 +1,96 @@
+{
+ "contracts": 139,
+ "annotated": 139,
+ "recall": [
+  0.9640287769784173,
+  0.9280575539568345,
+  0.9928057553956835
+ ],
+ "per_category": {
+  "Reentrancy": {
+   "annotated": 31,
+   "found": 31,
+   "recall": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "raised_on_unannotated": 64
+  },
+  "Access Control": {
+   "annotated": 18,
+   "found": 18,
+   "recall": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "raised_on_unannotated": 102
+  },
+  "Arithmetic": {
+   "annotated": 15,
+   "found": 15,
+   "recall": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "raised_on_unannotated": 70
+  },
+  "Unchecked Return Values": {
+   "annotated": 52,
+   "found": 47,
+   "recall": 0.9038461538461539,
+   "ci95": [
+    0.8163265306122449,
+    0.9791666666666666
+   ],
+   "raised_on_unannotated": 32
+  },
+  "DoS": {
+   "annotated": 6,
+   "found": 6,
+   "recall": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "raised_on_unannotated": 18
+  },
+  "Bad Randomness": {
+   "annotated": 8,
+   "found": 8,
+   "recall": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "raised_on_unannotated": 10
+  },
+  "Front Running": {
+   "annotated": 4,
+   "found": 4,
+   "recall": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "raised_on_unannotated": 1
+  },
+  "Time manipulation": {
+   "annotated": 5,
+   "found": 5,
+   "recall": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "raised_on_unannotated": 16
+  }
+ },
+ "contracts_all_annotated_found": 134,
+ "contracts_any_annotated_found": 134,
+ "extra_categories_per_contract": 2.2517985611510793,
+ "tokens_per_contract": 8305.323741007194,
+ "cost_usd": 6.8965724999999996
+}

@@ -24,9 +24,8 @@ QUEUES = {
     'repeats': [('cleanup_run2', 'abl2_libraries'), ('anchorslice_run2', 'slice_r2'),
                 ('cleanup_run3', 'abl2_libraries'), ('anchorslice_run3', 'slice_r2')],
     # detection on human-annotated SmartBugs-curated (Reviewers 1-3); mod None = complete source
-    'humanaudited': [('smartbugs_armB', None, 'results/revision/humanaudited/smartbugs_samples.json'),
-                     ('smartbugs_cleanup', 'abl2_libraries', 'results/revision/humanaudited/smartbugs_samples.json'),
-                     ('smartbugs_anchorslice', 'slice_r2', 'results/revision/humanaudited/smartbugs_samples.json')],
+    # AnchorSlice only (user, 2026-12-15): recall on human-annotated faults; the head-to-head comparison is on DIVE
+    'humanaudited': [('smartbugs_anchorslice', 'slice_r2', 'results/revision/humanaudited/smartbugs_samples.json')],
 }
 PROBE_EVERY = 15 * 60
 

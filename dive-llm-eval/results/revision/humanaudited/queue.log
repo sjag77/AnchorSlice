@@ -1,0 +1,11 @@
+2026-12-15 05:58:03  QUEUE humanaudited: smartbugs_anchorslice
+2026-12-15 05:58:08  pre-check ok: model claude-opus-5 answers
+2026-12-15 05:58:08  smartbugs_anchorslice: running
+2026-12-15 06:02:40  smartbugs_anchorslice: 20/139 contracts this session, agreement so far 0.844
+2026-12-15 06:07:20  smartbugs_anchorslice: 40/139 contracts this session, agreement so far 0.831
+2026-12-15 06:12:08  smartbugs_anchorslice: 60/139 contracts this session, agreement so far 0.781
+2026-12-15 06:16:38  smartbugs_anchorslice: 80/139 contracts this session, agreement so far 0.748
+2026-12-15 06:21:59  smartbugs_anchorslice: 100/139 contracts this session, agreement so far 0.733
+2026-12-15 06:27:42  smartbugs_anchorslice: 120/139 contracts this session, agreement so far 0.723
+2026-12-15 06:32:46  smartbugs_anchorslice: DONE - agreement 0.714, failed 0, tokens 1,154,440, cost $6.90
+2026-12-15 06:32:46  QUEUE humanaudited: ALL DONE

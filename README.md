@@ -49,6 +49,11 @@ contract, the same decision rules in every arm except A. 95% contract-level boot
 - Against the complete source with the same rules, AnchorSlice reads 11.7% fewer tokens, costs 11.7%
   less and takes 31.1% less time while raising micro F1 by 0.060.
 
+- **On human-annotated contracts**: on the 139 SmartBugs-curated contracts with a hand-annotated fault in
+  DASP 1–8 (comments removed, since they contain the annotations), AnchorSlice detects 96.4% of the
+  annotated faults (95% CI 92.8–99.3%). SmartBugs annotates one fault per contract while AnchorSlice is
+  multi-label, so recall is the measure that dataset supports.
+
 What the slicer keeps is validated without any detector: all 463 labelled category instances keep a
 tagged block (≥ 99.4% per category on 2,000 unseen contracts), 215 of 216 hand-annotated vulnerable
 lines of SmartBugs-curated and 93.5% of 866 audited DAppSCAN findings survive.
@@ -58,7 +63,7 @@ both follow that annotation policy; on another corpus they would be re-estimated
 
 ## Browse every run
 
-**[`docs/index.html`](docs/index.html)** shows every detector run in this repository (43 runs, from
+**[`docs/index.html`](docs/index.html)** shows every detector run in this repository (44 runs, from
 the pilot to the paper's four arms and the cue calibration): per-category scores and, for every
 contract, the DIVE labels, the detector's labels, its confidence, its stated reasons, tokens and cost.
 Open the file in a browser (no server needed) or serve `docs/` with GitHub Pages. A plain table of the
