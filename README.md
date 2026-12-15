@@ -54,6 +54,11 @@ contract, the same decision rules in every arm except A. 95% contract-level boot
   annotated faults (95% CI 92.8–99.3%). SmartBugs annotates one fault per contract while AnchorSlice is
   multi-label, so recall is the measure that dataset supports.
 
+- **With a second detector** (Claude Sonnet 5, everything else unchanged): micro F1 0.595, macro F1 0.576,
+  precision 0.661, against 0.756 / 0.609 / 0.677 with Opus. Precision transfers; recall is lower (0.540),
+  mostly in access control, so the decision rules carry the operating point of the detector they were
+  derived with.
+
 What the slicer keeps is validated without any detector: all 463 labelled category instances keep a
 tagged block (≥ 99.4% per category on 2,000 unseen contracts), 215 of 216 hand-annotated vulnerable
 lines of SmartBugs-curated and 93.5% of 866 audited DAppSCAN findings survive.
@@ -63,7 +68,7 @@ both follow that annotation policy; on another corpus they would be re-estimated
 
 ## Browse every run
 
-**[`docs/index.html`](docs/index.html)** shows every detector run in this repository (44 runs, from
+**[`docs/index.html`](docs/index.html)** shows every detector run in this repository (45 runs, from
 the pilot to the paper's four arms and the cue calibration): per-category scores and, for every
 contract, the DIVE labels, the detector's labels, its confidence, its stated reasons, tokens and cost.
 Open the file in a browser (no server needed) or serve `docs/` with GitHub Pages. A plain table of the

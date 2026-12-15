@@ -25,6 +25,11 @@ if QUEUE == 'humanaudited':     # SmartBugs-curated: recall of the human-annotat
     TITLE = 'SmartBugs-curated (human-annotated)'
     STEPS = [('smartbugs_anchorslice', 'AnchorSlice · SmartBugs-curated')]
     TOTAL = len(json.load(open(os.path.join(D, 'smartbugs_samples.json')))['samples'])
+if QUEUE == 'sonnet':           # AnchorSlice with Sonnet against AnchorSlice with Opus
+    TITLE = 'AnchorSlice with Claude Sonnet'
+    A1 = os.path.join(HERE, 'results', 'revision', 'ablation')
+    R1 = {'sonnet': {r['contractID']: r for r in json.load(open(os.path.join(A1, 'step4_anchorslice.json')))['records'] if 'prediction' in r}}
+    STEPS = [('sonnet_anchorslice', 'AnchorSlice · Claude Sonnet')]
 if QUEUE == 'repeats':          # each repeat is compared with run 1 of the same arm
     TITLE = 'Repeated runs'
     A1 = os.path.join(HERE, 'results', 'revision', 'ablation')
@@ -68,7 +73,7 @@ def data():
         recs = load(name)
         ids = [r['contractID'] for r in recs]
         mine = scores(recs)
-        Bs, blabel = (R1[name.split('_')[0]], 'run 1') if QUEUE == 'repeats' else ({}, '') if QUEUE == 'humanaudited' else (B, 'complete source')
+        Bs, blabel = (R1[name.split('_')[0]], 'Opus' if QUEUE == 'sonnet' else 'run 1') if QUEUE in ('repeats', 'sonnet') else ({}, '') if QUEUE == 'humanaudited' else (B, 'complete source')
         base = scores([Bs[i] for i in ids if i in Bs])
         n = len(recs)
         feed = []

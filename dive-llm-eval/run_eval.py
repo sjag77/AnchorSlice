@@ -427,6 +427,34 @@ def call_claude(prompt, model, effort, timeout, system):
         return None, wall, f"unparseable CLI output: {e}\n{proc.stdout[:1000]}"
 
 
+def call_ollama(prompt, model, timeout, system, num_ctx=16384):
+    """Open-weight detector served locally by Ollama (Reviewer 1). Same system prompt, input
+    and JSON schema as the Claude calls; greedy decoding (temperature 0). Returns an envelope
+    shaped like the CLI's so the rest of the pipeline is unchanged; local runs cost nothing."""
+    import urllib.request
+    body = json.dumps({"model": model, "stream": False, "format": SCHEMA,
+                       "options": {"temperature": 0, "num_ctx": num_ctx},
+                       "messages": [{"role": "system", "content": system},
+                                    {"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/chat", data=body,
+                                 headers={"Content-Type": "application/json"})
+    t0 = time.perf_counter()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            j = json.loads(r.read())
+    except Exception as e:  # noqa: BLE001 - recorded as a failed call
+        return None, time.perf_counter() - t0, f"ollama: {e}"
+    wall = time.perf_counter() - t0
+    try:
+        out = json.loads(j["message"]["content"])
+    except Exception as e:  # noqa: BLE001
+        return None, wall, f"unparseable ollama output: {e}"
+    pi, ev = j.get("prompt_eval_count", 0), j.get("eval_count", 0)
+    return {"structured_output": out, "usage": {"input_tokens": pi, "output_tokens": ev},
+            "duration_ms": int(wall * 1000), "duration_api_ms": int(j.get("total_duration", 0) / 1e6),
+            "total_cost_usd": 0.0, "num_turns": 1, "session_id": None}, wall, None
+
+
 def extract_prediction(envelope):
     """With --json-schema the CLI returns the validated object in `structured_output`;
     fall back to parsing `result` if that field is absent."""
@@ -470,6 +498,9 @@ def main():
                     help="'brief' = one-line category definitions; "
                          "'examples' = each definition carries a minimal code example")
     ap.add_argument("--slicer", default="slice", help="slicer module to use with --slice")
+    ap.add_argument("--backend", default="claude", choices=["claude", "ollama"],
+                    help="'ollama' runs --model locally through Ollama (open-weight detector)")
+    ap.add_argument("--num-ctx", type=int, default=16384, help="context window for --backend ollama")
     ap.add_argument("--slice", action="store_true",
                     help="run slice.py's static pre-filter over each contract's source "
                          "before prompting, and tell the model how to read the blocks")
@@ -534,8 +565,12 @@ def main():
     for i, s in enumerate(samples, 1):
         print(f"[{i}/{len(samples)}] contract {s['contractID']} "
               f"({s['source_chars']} chars) ...", end="", flush=True)
-        envelope, wall, err = call_claude(build_prompt(s, args.slice, preamble), args.model, args.effort,
-                                          args.timeout, PROMPTS[args.prompt])
+        if args.backend == "ollama":
+            envelope, wall, err = call_ollama(build_prompt(s, args.slice, preamble), args.model,
+                                              args.timeout, PROMPTS[args.prompt], args.num_ctx)
+        else:
+            envelope, wall, err = call_claude(build_prompt(s, args.slice, preamble), args.model, args.effort,
+                                              args.timeout, PROMPTS[args.prompt])
         total_wall += wall
 
         code, why = service_stop(envelope, err)

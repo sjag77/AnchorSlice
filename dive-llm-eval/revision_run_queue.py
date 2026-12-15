@@ -25,6 +25,8 @@ QUEUES = {
                 ('cleanup_run3', 'abl2_libraries'), ('anchorslice_run3', 'slice_r2')],
     # detection on human-annotated SmartBugs-curated (Reviewers 1-3); mod None = complete source
     # AnchorSlice only (user, 2026-12-15): recall on human-annotated faults; the head-to-head comparison is on DIVE
+    # a further proprietary detector (Reviewers 1-3): AnchorSlice only, all 200 contracts
+    'sonnet': [('sonnet_anchorslice', 'slice_r2', None, 'claude-sonnet-5')],
     'humanaudited': [('smartbugs_anchorslice', 'slice_r2', 'results/revision/humanaudited/smartbugs_samples.json')],
 }
 PROBE_EVERY = 15 * 60
@@ -37,10 +39,10 @@ def log(qlog, msg):
         f.write(line + '\n')
 
 
-def probe():
+def probe(model=None):
     """True once the model answers a trivial request without an error."""
     try:
-        p = subprocess.run(['claude', '-p', '--model', MODEL, '--output-format', 'json', '--tools', ''],
+        p = subprocess.run(['claude', '-p', '--model', model or MODEL, '--output-format', 'json', '--tools', ''],
                            input='Reply with the single word OK.', capture_output=True, text=True,
                            timeout=180)
         j = json.loads(p.stdout[p.stdout.find('{'):])
@@ -56,13 +58,15 @@ def finished(out, n=200):
     return 'summary' in j and j['summary'].get('contracts_evaluated', 0) + j['summary'].get('contracts_failed', 0) >= n
 
 
-def run_one(name, mod, outdir, qlog, samples=None):
+def run_one(name, mod, outdir, qlog, samples=None, model=None):
+    model = model or MODEL
     out = os.path.join(outdir, name + '.json')
     slog = os.path.join(outdir, name + '.log')
     samples = os.path.join(HERE, samples) if samples else SAMPLES
     n = len(json.load(open(samples))['samples'])
     cmd = [sys.executable, os.path.join(HERE, 'run_eval.py'), '--samples', samples, '--out', out,
-           '--model', MODEL, '--prompt', 'calibrated5', '--resume'] + (['--slice', '--slicer', mod] if mod else [])
+           '--model', model, '--prompt', 'calibrated5', '--resume'] + \
+          (['--timeout', '300'] if 'sonnet' in model else [])   # Sonnet calls that hang are retried, not waited on + (['--slice', '--slicer', mod] if mod else [])
     while not finished(out, n):
         log(qlog, f'{name}: running')
         done = agree = 0
@@ -85,7 +89,7 @@ def run_one(name, mod, outdir, qlog, samples=None):
             log(qlog, f'{name}: PAUSED - usage limit reached; probing every {PROBE_EVERY // 60} min')
             while True:
                 time.sleep(PROBE_EVERY)
-                ok, msg = probe()
+                ok, msg = probe(model)
                 if ok:
                     log(qlog, f'{name}: limit has reset - RESUMING')
                     break
@@ -105,7 +109,7 @@ def run_one(name, mod, outdir, qlog, samples=None):
         setattr(run_one, f'retried_{name}', True)
         log(qlog, f'{name}: {failed} contracts failed; retrying them once')
         os.replace(out, out + '.partial')          # run_eval resumes from the checkpoint
-        return run_one(name, mod, outdir, qlog, samples)
+        return run_one(name, mod, outdir, qlog, samples, model)
     log(qlog, f"{name}: DONE - agreement {s['label_agreement']}, failed {failed}, "
               f"tokens {s['tokens']['total_tokens']:,}, cost ${s['cost_usd']:.2f}")
     if failed > 0.05 * n:
@@ -125,7 +129,7 @@ def main():
         sys.exit(2)
     log(qlog, f'pre-check ok: model {MODEL} answers')
     for name, mod, *rest in QUEUES[q]:
-        run_one(name, mod, outdir, qlog, rest[0] if rest else None)
+        run_one(name, mod, outdir, qlog, rest[0] if rest else None, rest[1] if len(rest) > 1 else None)
     log(qlog, f'QUEUE {q}: ALL DONE')
 
 

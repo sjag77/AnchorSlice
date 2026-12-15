@@ -1,0 +1,122 @@
+2026-12-15 06:38:54  QUEUE sonnet: sonnet_anchorslice
+2026-12-15 06:38:59  pre-check ok: model claude-opus-5 answers
+2026-12-15 06:38:59  sonnet_anchorslice: running
+2026-12-15 07:04:52  sonnet_anchorslice: 20/200 contracts this session, agreement so far 0.819
+2026-12-15 07:20:46  sonnet_anchorslice: 40/200 contracts this session, agreement so far 0.819
+2026-12-15 07:36:28  sonnet_anchorslice: 60/200 contracts this session, agreement so far 0.804
+2026-12-15 07:51:58  sonnet_anchorslice: 80/200 contracts this session, agreement so far 0.806
+2026-12-15 08:07:02  sonnet_anchorslice: 100/200 contracts this session, agreement so far 0.807
+2026-12-15 08:23:59  sonnet_anchorslice: 120/200 contracts this session, agreement so far 0.799
+2026-12-15 08:39:44  sonnet_anchorslice: 140/200 contracts this session, agreement so far 0.797
+2026-12-15 08:49:44  sonnet_anchorslice: call failed -> [153/200] contract 12886 (10886 chars) ... FAILED after 3.1s
+2026-12-15 08:49:47  sonnet_anchorslice: call failed -> [154/200] contract 12910 (6404 chars) ... FAILED after 3.2s
+2026-12-15 08:49:50  sonnet_anchorslice: call failed -> [155/200] contract 13172 (6948 chars) ... FAILED after 3.2s
+2026-12-15 08:49:53  sonnet_anchorslice: call failed -> [156/200] contract 13255 (11938 chars) ... FAILED after 3.0s
+2026-12-15 08:49:58  sonnet_anchorslice: call failed -> [157/200] contract 13394 (10639 chars) ... FAILED after 5.0s
+2026-12-15 08:50:03  sonnet_anchorslice: call failed -> [158/200] contract 13707 (13360 chars) ... FAILED after 4.6s
+2026-12-15 08:50:06  sonnet_anchorslice: call failed -> [159/200] contract 13726 (17015 chars) ... FAILED after 3.2s
+2026-12-15 08:50:09  sonnet_anchorslice: call failed -> [160/200] contract 13967 (9860 chars) ... FAILED after 3.2s
+2026-12-15 08:50:12  sonnet_anchorslice: call failed -> [161/200] contract 14274 (15727 chars) ... FAILED after 3.2s
+2026-12-15 08:50:16  sonnet_anchorslice: call failed -> [162/200] contract 14288 (11976 chars) ... FAILED after 3.2s
+2026-12-15 08:50:19  sonnet_anchorslice: call failed -> [163/200] contract 14499 (22280 chars) ... FAILED after 3.1s
+2026-12-15 08:50:22  sonnet_anchorslice: call failed -> [164/200] contract 14546 (10204 chars) ... FAILED after 3.2s
+2026-12-15 08:50:25  sonnet_anchorslice: call failed -> [165/200] contract 14953 (5390 chars) ... FAILED after 3.3s
+2026-12-15 08:50:28  sonnet_anchorslice: call failed -> [166/200] contract 15838 (10102 chars) ... FAILED after 3.1s
+2026-12-15 08:50:36  sonnet_anchorslice: call failed -> [167/200] contract 15980 (16190 chars) ... FAILED after 7.2s
+2026-12-15 08:50:39  sonnet_anchorslice: call failed -> [168/200] contract 16147 (5144 chars) ... FAILED after 3.0s
+2026-12-15 08:50:42  sonnet_anchorslice: call failed -> [169/200] contract 16674 (11815 chars) ... FAILED after 3.0s
+2026-12-15 08:50:45  sonnet_anchorslice: call failed -> [170/200] contract 16767 (2715 chars) ... FAILED after 3.1s
+2026-12-15 08:50:48  sonnet_anchorslice: call failed -> [171/200] contract 16804 (11155 chars) ... FAILED after 3.1s
+2026-12-15 08:50:51  sonnet_anchorslice: call failed -> [172/200] contract 17045 (27553 chars) ... FAILED after 3.0s
+2026-12-15 08:50:54  sonnet_anchorslice: call failed -> [173/200] contract 17347 (10714 chars) ... FAILED after 3.0s
+2026-12-15 08:50:57  sonnet_anchorslice: call failed -> [174/200] contract 17922 (5133 chars) ... FAILED after 3.5s
+2026-12-15 08:51:01  sonnet_anchorslice: call failed -> [175/200] contract 18212 (16085 chars) ... FAILED after 3.4s
+2026-12-15 08:51:08  sonnet_anchorslice: call failed -> [176/200] contract 18332 (11327 chars) ... FAILED after 7.4s
+2026-12-15 08:51:11  sonnet_anchorslice: call failed -> [177/200] contract 18348 (16940 chars) ... FAILED after 3.0s
+2026-12-15 08:51:14  sonnet_anchorslice: call failed -> [178/200] contract 18773 (9981 chars) ... FAILED after 3.1s
+2026-12-15 08:51:17  sonnet_anchorslice: call failed -> [179/200] contract 18836 (10862 chars) ... FAILED after 3.1s
+2026-12-15 08:51:21  sonnet_anchorslice: call failed -> [180/200] contract 18862 (12173 chars) ... FAILED after 3.1s
+2026-12-15 08:51:24  sonnet_anchorslice: call failed -> [181/200] contract 18953 (13122 chars) ... FAILED after 3.1s
+2026-12-15 08:51:27  sonnet_anchorslice: call failed -> [182/200] contract 19056 (5147 chars) ... FAILED after 3.1s
+2026-12-15 08:51:30  sonnet_anchorslice: call failed -> [183/200] contract 19345 (17466 chars) ... FAILED after 3.0s
+2026-12-15 08:51:33  sonnet_anchorslice: call failed -> [184/200] contract 19433 (11922 chars) ... FAILED after 3.3s
+2026-12-15 08:51:36  sonnet_anchorslice: call failed -> [185/200] contract 19463 (28277 chars) ... FAILED after 3.1s
+2026-12-15 08:51:39  sonnet_anchorslice: call failed -> [186/200] contract 19522 (17122 chars) ... FAILED after 3.4s
+2026-12-15 08:51:42  sonnet_anchorslice: call failed -> [187/200] contract 19550 (11683 chars) ... FAILED after 3.1s
+2026-12-15 08:51:46  sonnet_anchorslice: call failed -> [188/200] contract 19624 (2684 chars) ... FAILED after 3.2s
+2026-12-15 08:51:49  sonnet_anchorslice: call failed -> [189/200] contract 19625 (4270 chars) ... FAILED after 3.1s
+2026-12-15 08:51:52  sonnet_anchorslice: call failed -> [190/200] contract 19688 (4415 chars) ... FAILED after 2.9s
+2026-12-15 08:51:55  sonnet_anchorslice: call failed -> [191/200] contract 19719 (11027 chars) ... FAILED after 3.2s
+2026-12-15 08:51:58  sonnet_anchorslice: call failed -> [192/200] contract 19838 (2066 chars) ... FAILED after 2.9s
+2026-12-15 08:52:01  sonnet_anchorslice: call failed -> [193/200] contract 19961 (17013 chars) ... FAILED after 3.3s
+2026-12-15 08:52:04  sonnet_anchorslice: call failed -> [194/200] contract 19983 (12465 chars) ... FAILED after 3.1s
+2026-12-15 08:52:07  sonnet_anchorslice: call failed -> [195/200] contract 20480 (5669 chars) ... FAILED after 3.0s
+2026-12-15 08:52:10  sonnet_anchorslice: call failed -> [196/200] contract 20981 (15554 chars) ... FAILED after 3.3s
+2026-12-15 08:52:14  sonnet_anchorslice: call failed -> [197/200] contract 21110 (11103 chars) ... FAILED after 3.1s
+2026-12-15 08:52:17  sonnet_anchorslice: call failed -> [198/200] contract 21487 (13694 chars) ... FAILED after 3.1s
+2026-12-15 08:52:20  sonnet_anchorslice: call failed -> [199/200] contract 21496 (17033 chars) ... FAILED after 3.0s
+2026-12-15 08:52:23  sonnet_anchorslice: call failed -> [200/200] contract 21552 (17233 chars) ... FAILED after 3.4s
+2026-12-15 08:52:23  sonnet_anchorslice: 48 contracts failed; retrying them once
+2026-12-15 08:52:23  sonnet_anchorslice: running
+2026-12-15 08:52:31  sonnet_anchorslice: call failed -> [1/48] contract 12886 (10886 chars) ... FAILED after 3.0s
+2026-12-15 08:52:34  sonnet_anchorslice: call failed -> [2/48] contract 12910 (6404 chars) ... FAILED after 3.2s
+2026-12-15 08:52:37  sonnet_anchorslice: call failed -> [3/48] contract 13172 (6948 chars) ... FAILED after 3.1s
+2026-12-15 08:52:40  sonnet_anchorslice: call failed -> [4/48] contract 13255 (11938 chars) ... FAILED after 3.5s
+2026-12-15 08:52:44  sonnet_anchorslice: call failed -> [5/48] contract 13394 (10639 chars) ... FAILED after 3.3s
+2026-12-15 08:52:47  sonnet_anchorslice: call failed -> [6/48] contract 13707 (13360 chars) ... FAILED after 3.2s
+2026-12-15 08:52:50  sonnet_anchorslice: call failed -> [7/48] contract 13726 (17015 chars) ... FAILED after 3.1s
+2026-12-15 08:52:53  sonnet_anchorslice: call failed -> [8/48] contract 13967 (9860 chars) ... FAILED after 3.1s
+2026-12-15 08:52:56  sonnet_anchorslice: call failed -> [9/48] contract 14274 (15727 chars) ... FAILED after 3.1s
+2026-12-15 08:52:59  sonnet_anchorslice: call failed -> [10/48] contract 14288 (11976 chars) ... FAILED after 3.2s
+2026-12-15 08:53:03  sonnet_anchorslice: call failed -> [11/48] contract 14499 (22280 chars) ... FAILED after 3.2s
+2026-12-15 08:53:05  sonnet_anchorslice: call failed -> [12/48] contract 14546 (10204 chars) ... FAILED after 2.9s
+2026-12-15 08:53:09  sonnet_anchorslice: call failed -> [13/48] contract 14953 (5390 chars) ... FAILED after 3.3s
+2026-12-15 08:53:12  sonnet_anchorslice: call failed -> [14/48] contract 15838 (10102 chars) ... FAILED after 3.2s
+2026-12-15 08:53:15  sonnet_anchorslice: call failed -> [15/48] contract 15980 (16190 chars) ... FAILED after 3.1s
+2026-12-15 08:53:18  sonnet_anchorslice: call failed -> [16/48] contract 16147 (5144 chars) ... FAILED after 3.3s
+2026-12-15 08:53:21  sonnet_anchorslice: call failed -> [17/48] contract 16674 (11815 chars) ... FAILED after 3.0s
+2026-12-15 08:53:24  sonnet_anchorslice: call failed -> [18/48] contract 16767 (2715 chars) ... FAILED after 3.0s
+2026-12-15 08:53:28  sonnet_anchorslice: call failed -> [19/48] contract 16804 (11155 chars) ... FAILED after 3.1s
+2026-12-15 08:53:31  sonnet_anchorslice: call failed -> [20/48] contract 17045 (27553 chars) ... FAILED after 3.0s
+2026-12-15 08:53:34  sonnet_anchorslice: call failed -> [21/48] contract 17347 (10714 chars) ... FAILED after 3.1s
+2026-12-15 08:53:37  sonnet_anchorslice: call failed -> [22/48] contract 17922 (5133 chars) ... FAILED after 3.2s
+2026-12-15 08:53:41  sonnet_anchorslice: call failed -> [23/48] contract 18212 (16085 chars) ... FAILED after 4.2s
+2026-12-15 08:53:44  sonnet_anchorslice: call failed -> [24/48] contract 18332 (11327 chars) ... FAILED after 3.2s
+2026-12-15 08:53:47  sonnet_anchorslice: call failed -> [25/48] contract 18348 (16940 chars) ... FAILED after 3.1s
+2026-12-15 08:53:51  sonnet_anchorslice: call failed -> [26/48] contract 18773 (9981 chars) ... FAILED after 3.2s
+2026-12-15 08:53:54  sonnet_anchorslice: call failed -> [27/48] contract 18836 (10862 chars) ... FAILED after 3.2s
+2026-12-15 08:53:57  sonnet_anchorslice: call failed -> [28/48] contract 18862 (12173 chars) ... FAILED after 3.3s
+2026-12-15 08:54:00  sonnet_anchorslice: call failed -> [29/48] contract 18953 (13122 chars) ... FAILED after 3.1s
+2026-12-15 08:54:03  sonnet_anchorslice: call failed -> [30/48] contract 19056 (5147 chars) ... FAILED after 3.1s
+2026-12-15 08:54:06  sonnet_anchorslice: call failed -> [31/48] contract 19345 (17466 chars) ... FAILED after 3.1s
+2026-12-15 08:54:09  sonnet_anchorslice: call failed -> [32/48] contract 19433 (11922 chars) ... FAILED after 3.0s
+2026-12-15 08:54:12  sonnet_anchorslice: call failed -> [33/48] contract 19463 (28277 chars) ... FAILED after 3.0s
+2026-12-15 08:54:15  sonnet_anchorslice: call failed -> [34/48] contract 19522 (17122 chars) ... FAILED after 3.1s
+2026-12-15 08:54:19  sonnet_anchorslice: call failed -> [35/48] contract 19550 (11683 chars) ... FAILED after 3.2s
+2026-12-15 08:54:22  sonnet_anchorslice: call failed -> [36/48] contract 19624 (2684 chars) ... FAILED after 3.1s
+2026-12-15 08:54:25  sonnet_anchorslice: call failed -> [37/48] contract 19625 (4270 chars) ... FAILED after 3.0s
+2026-12-15 08:54:28  sonnet_anchorslice: call failed -> [38/48] contract 19688 (4415 chars) ... FAILED after 3.1s
+2026-12-15 08:54:31  sonnet_anchorslice: call failed -> [39/48] contract 19719 (11027 chars) ... FAILED after 3.1s
+2026-12-15 08:54:34  sonnet_anchorslice: call failed -> [40/48] contract 19838 (2066 chars) ... FAILED after 3.1s
+2026-12-15 08:54:38  sonnet_anchorslice: call failed -> [41/48] contract 19961 (17013 chars) ... FAILED after 4.1s
+2026-12-15 08:54:41  sonnet_anchorslice: call failed -> [42/48] contract 19983 (12465 chars) ... FAILED after 3.3s
+2026-12-15 08:54:44  sonnet_anchorslice: call failed -> [43/48] contract 20480 (5669 chars) ... FAILED after 3.0s
+2026-12-15 08:54:47  sonnet_anchorslice: call failed -> [44/48] contract 20981 (15554 chars) ... FAILED after 3.1s
+2026-12-15 08:54:54  sonnet_anchorslice: call failed -> [45/48] contract 21110 (11103 chars) ... FAILED after 6.8s
+2026-12-15 08:54:57  sonnet_anchorslice: call failed -> [46/48] contract 21487 (13694 chars) ... FAILED after 3.1s
+2026-12-15 08:55:01  sonnet_anchorslice: call failed -> [47/48] contract 21496 (17033 chars) ... FAILED after 3.1s
+2026-12-15 08:55:04  sonnet_anchorslice: call failed -> [48/48] contract 21552 (17233 chars) ... FAILED after 3.4s
+2026-12-15 08:55:04  sonnet_anchorslice: DONE - agreement 0.7969, failed 48, tokens 1,832,267, cost $8.65
+2026-12-15 08:55:04  sonnet_anchorslice: more than 5% of contracts failed - stopping the queue for review
+2026-12-15 14:55:57  QUEUE sonnet: sonnet_anchorslice
+2026-12-15 14:56:02  pre-check ok: model claude-opus-5 answers
+2026-12-15 14:56:02  sonnet_anchorslice: 48 contracts failed; retrying them once
+2026-12-15 14:56:02  sonnet_anchorslice: running
+2026-12-15 15:13:23  sonnet_anchorslice: call failed -> [4/48] contract 13255 (11938 chars) ... FAILED after 900.0s
+2026-12-15 15:23:25  QUEUE sonnet: sonnet_anchorslice
+2026-12-15 15:23:31  pre-check ok: model claude-opus-5 answers
+2026-12-15 15:23:31  sonnet_anchorslice: running
+2026-12-15 15:37:01  sonnet_anchorslice: 20/45 contracts this session, agreement so far 0.762
+2026-12-15 15:49:10  sonnet_anchorslice: 40/45 contracts this session, agreement so far 0.744
+2026-12-15 15:52:27  sonnet_anchorslice: DONE - agreement 0.7869, failed 0, tokens 2,425,936, cost $11.23
+2026-12-15 15:52:27  QUEUE sonnet: ALL DONE
