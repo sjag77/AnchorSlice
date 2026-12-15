@@ -413,7 +413,11 @@ def call_claude(prompt, model, effort, timeout, system):
         "--no-session-persistence",
     ]
     t0 = time.perf_counter()
-    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout)
+    try:
+        proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # record a failed call instead of crashing the run; --resume and the queue retry it
+        return None, time.perf_counter() - t0, f"timeout after {timeout}s"
     wall = time.perf_counter() - t0
     if proc.returncode != 0:
         return None, wall, proc.stderr.strip()[:2000]

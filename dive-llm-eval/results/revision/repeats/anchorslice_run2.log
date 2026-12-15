@@ -1,0 +1,429 @@
+pre-slice: 2311110 -> 1508422 chars (65.3%) across 200 contracts
+
+[1/200] contract 61 (4700 chars) ...   20.8s     7005 tok  agree 6/8
+[2/200] contract 509 (2358 chars) ...   29.0s    15323 tok  agree 7/8
+[3/200] contract 568 (9133 chars) ...   17.9s     8654 tok  agree 7/8
+[4/200] contract 668 (12064 chars) ...   18.1s    10323 tok  agree 7/8
+[5/200] contract 2968 (2374 chars) ...   18.0s    14181 tok  agree 7/8
+[6/200] contract 3495 (3072 chars) ...   30.3s    16572 tok  agree 6/8
+[7/200] contract 3523 (21995 chars) ...   24.3s    25430 tok  agree 7/8
+[8/200] contract 4704 (10921 chars) ...   14.4s    10524 tok  agree 8/8
+[9/200] contract 4919 (11953 chars) ...   15.8s    10242 tok  agree 6/8
+[10/200] contract 5665 (11595 chars) ...   16.5s    10082 tok  agree 6/8
+[11/200] contract 5951 (17155 chars) ...   12.0s     6358 tok  agree 7/8
+[12/200] contract 6305 (17110 chars) ...   17.1s     8256 tok  agree 8/8
+[13/200] contract 6778 (11532 chars) ...   16.7s    10122 tok  agree 7/8
+[14/200] contract 7383 (11436 chars) ...   14.1s     8937 tok  agree 7/8
+[15/200] contract 7469 (6001 chars) ...   24.2s     8449 tok  agree 6/8
+[16/200] contract 7689 (11728 chars) ...   19.7s    10343 tok  agree 7/8
+[17/200] contract 7701 (12658 chars) ...   14.8s    10180 tok  agree 6/8
+[18/200] contract 7710 (3660 chars) ...   13.1s     7228 tok  agree 7/8
+[19/200] contract 8389 (5993 chars) ...    9.7s     7281 tok  agree 8/8
+[20/200] contract 8577 (8902 chars) ...   15.3s     7932 tok  agree 8/8
+[21/200] contract 9160 (11041 chars) ...   18.1s     9972 tok  agree 6/8
+[22/200] contract 9400 (16509 chars) ...   16.3s     9792 tok  agree 7/8
+[23/200] contract 9837 (3522 chars) ...   22.0s    14514 tok  agree 7/8
+[24/200] contract 10030 (10116 chars) ...   12.3s     8502 tok  agree 8/8
+[25/200] contract 10031 (13291 chars) ...   15.9s    10092 tok  agree 8/8
+[26/200] contract 10111 (17906 chars) ...   23.9s    21748 tok  agree 6/8
+[27/200] contract 10363 (16372 chars) ...   12.4s     8036 tok  agree 8/8
+[28/200] contract 11108 (8721 chars) ...   18.0s     9598 tok  agree 7/8
+[29/200] contract 11242 (8900 chars) ...   18.1s    15700 tok  agree 8/8
+[30/200] contract 11577 (4562 chars) ...   17.2s    15318 tok  agree 7/8
+[31/200] contract 11664 (11794 chars) ...   28.0s    21861 tok  agree 7/8
+[32/200] contract 11770 (27687 chars) ...   21.9s    13397 tok  agree 7/8
+[33/200] contract 12068 (4827 chars) ...   11.9s     7560 tok  agree 7/8
+[34/200] contract 12191 (11683 chars) ...   14.8s     9886 tok  agree 7/8
+[35/200] contract 13761 (10817 chars) ...   10.2s     7181 tok  agree 8/8
+[36/200] contract 13910 (10086 chars) ...   19.0s    10416 tok  agree 8/8
+[37/200] contract 15871 (14865 chars) ...   14.2s     6730 tok  agree 6/8
+[38/200] contract 16156 (8505 chars) ...   18.9s     9214 tok  agree 5/8
+[39/200] contract 16457 (13580 chars) ...   14.8s     9715 tok  agree 8/8
+[40/200] contract 16751 (11848 chars) ...   18.8s    19761 tok  agree 7/8
+[41/200] contract 17113 (23342 chars) ...   16.8s    10485 tok  agree 7/8
+[42/200] contract 17537 (13128 chars) ...   23.7s    10655 tok  agree 8/8
+[43/200] contract 18565 (5671 chars) ...   11.9s     7660 tok  agree 8/8
+[44/200] contract 18668 (18002 chars) ...   21.6s    13175 tok  agree 6/8
+[45/200] contract 18981 (16169 chars) ...    8.8s     6150 tok  agree 6/8
+[46/200] contract 19099 (6081 chars) ...   14.4s     7142 tok  agree 5/8
+[47/200] contract 19147 (4348 chars) ...   15.4s     7599 tok  agree 8/8
+[48/200] contract 19288 (4320 chars) ...   21.3s    15811 tok  agree 7/8
+[49/200] contract 19417 (11605 chars) ...   11.3s     9709 tok  agree 6/8
+[50/200] contract 20827 (16405 chars) ...   14.4s    10790 tok  agree 8/8
+[51/200] contract 1029 (16409 chars) ...   14.2s    12242 tok  agree 7/8
+[52/200] contract 4983 (9801 chars) ...   23.1s    15949 tok  agree 7/8
+[53/200] contract 6014 (11729 chars) ...   18.7s    10271 tok  agree 5/8
+[54/200] contract 6067 (1647 chars) ...   22.0s     7184 tok  agree 6/8
+[55/200] contract 6875 (10530 chars) ...   27.5s    10891 tok  agree 7/8
+[56/200] contract 7639 (21157 chars) ...   13.8s     7498 tok  agree 8/8
+[57/200] contract 9413 (17044 chars) ...   12.3s     9872 tok  agree 7/8
+[58/200] contract 9629 (26792 chars) ...   11.5s     7844 tok  agree 4/8
+[59/200] contract 9755 (3951 chars) ...   16.1s     7162 tok  agree 8/8
+[60/200] contract 9895 (15399 chars) ...   27.6s    21411 tok  agree 7/8
+[61/200] contract 9979 (5806 chars) ...   18.5s    14642 tok  agree 6/8
+[62/200] contract 11478 (12410 chars) ...   25.7s    10990 tok  agree 7/8
+[63/200] contract 12518 (3113 chars) ...   15.0s     6848 tok  agree 7/8
+[64/200] contract 12919 (23221 chars) ...   16.4s    11088 tok  agree 6/8
+[65/200] contract 13987 (12148 chars) ...   19.8s    10321 tok  agree 8/8
+[66/200] contract 14216 (21200 chars) ...   14.4s     7458 tok  agree 7/8
+[67/200] contract 15932 (7609 chars) ...   21.8s    16893 tok  agree 6/8
+[68/200] contract 16722 (7650 chars) ...   17.3s    15040 tok  agree 6/8
+[69/200] contract 17956 (22014 chars) ...   24.2s    22377 tok  agree 6/8
+[70/200] contract 18400 (14366 chars) ...   21.6s     9722 tok  agree 6/8
+[71/200] contract 304 (12132 chars) ...   18.3s     9848 tok  agree 4/8
+[72/200] contract 343 (11398 chars) ...   16.9s    10287 tok  agree 6/8
+[73/200] contract 351 (1413 chars) ...   11.1s     6358 tok  agree 8/8
+[74/200] contract 782 (11532 chars) ...   15.5s     9970 tok  agree 7/8
+[75/200] contract 961 (20715 chars) ...   11.7s     6424 tok  agree 6/8
+[76/200] contract 1267 (6520 chars) ...   17.9s    14385 tok  agree 8/8
+[77/200] contract 1465 (8330 chars) ...   18.2s     9253 tok  agree 6/8
+[78/200] contract 1552 (1560 chars) ...   13.2s     6305 tok  agree 7/8
+[79/200] contract 1743 (8868 chars) ...   15.2s     9467 tok  agree 7/8
+[80/200] contract 1815 (16225 chars) ...   28.4s    23722 tok  agree 6/8
+[81/200] contract 1914 (17293 chars) ...   18.4s    10408 tok  agree 5/8
+[82/200] contract 2192 (4273 chars) ...   13.2s     7696 tok  agree 7/8
+[83/200] contract 2663 (8587 chars) ...   16.5s     8972 tok  agree 5/8
+[84/200] contract 2722 (17680 chars) ...   14.8s    10078 tok  agree 8/8
+[85/200] contract 2944 (17086 chars) ...   17.1s    10207 tok  agree 7/8
+[86/200] contract 3310 (24700 chars) ...   11.6s     8755 tok  agree 8/8
+[87/200] contract 3455 (3207 chars) ...   13.8s     7007 tok  agree 6/8
+[88/200] contract 3466 (2723 chars) ...   14.0s     7099 tok  agree 6/8
+[89/200] contract 3549 (12162 chars) ...   19.2s    10496 tok  agree 8/8
+[90/200] contract 3607 (12213 chars) ...   21.3s    15218 tok  agree 6/8
+[91/200] contract 3655 (23663 chars) ...   19.6s    14475 tok  agree 6/8
+[92/200] contract 4012 (25557 chars) ...   15.9s    11009 tok  agree 7/8
+[93/200] contract 4028 (9135 chars) ...   13.1s     7677 tok  agree 6/8
+[94/200] contract 4358 (6210 chars) ...   18.2s     7382 tok  agree 7/8
+[95/200] contract 4399 (6475 chars) ...   34.2s    16029 tok  agree 7/8
+[96/200] contract 4869 (11435 chars) ...   19.5s     8886 tok  agree 7/8
+[97/200] contract 5660 (13884 chars) ...   21.7s    10093 tok  agree 6/8
+[98/200] contract 5664 (9699 chars) ...   20.0s     9264 tok  agree 4/8
+[99/200] contract 5678 (3128 chars) ...   18.0s     7383 tok  agree 7/8
+[100/200] contract 5700 (11672 chars) ...   15.0s     6621 tok  agree 7/8
+[101/200] contract 5935 (4156 chars) ...   10.1s     7050 tok  agree 8/8
+[102/200] contract 6109 (17411 chars) ...   26.1s    21424 tok  agree 8/8
+[103/200] contract 6273 (9493 chars) ...   19.6s     9062 tok  agree 6/8
+[104/200] contract 6377 (4804 chars) ...   26.9s     8068 tok  agree 7/8
+[105/200] contract 6515 (13721 chars) ...   13.7s    10574 tok  agree 8/8
+[106/200] contract 6517 (11795 chars) ...   31.9s    21492 tok  agree 6/8
+[107/200] contract 6572 (2116 chars) ...   12.1s     6710 tok  agree 5/8
+[108/200] contract 6580 (17007 chars) ...   20.0s    20737 tok  agree 8/8
+[109/200] contract 6634 (25803 chars) ...   17.5s    15088 tok  agree 6/8
+[110/200] contract 6966 (5479 chars) ...   18.2s     7235 tok  agree 7/8
+[111/200] contract 7277 (11885 chars) ...   14.2s    10073 tok  agree 7/8
+[112/200] contract 7319 (11055 chars) ...   27.8s    19296 tok  agree 8/8
+[113/200] contract 7369 (17132 chars) ...   16.1s     9955 tok  agree 7/8
+[114/200] contract 7490 (3043 chars) ...   20.8s     7209 tok  agree 7/8
+[115/200] contract 7727 (3356 chars) ...   12.7s     6577 tok  agree 6/8
+[116/200] contract 7827 (2946 chars) ...   17.5s     7075 tok  agree 7/8
+[117/200] contract 7856 (26301 chars) ...   23.7s    11269 tok  agree 4/8
+[118/200] contract 8189 (11518 chars) ...   19.7s    10394 tok  agree 6/8
+[119/200] contract 8235 (23174 chars) ...   18.4s    11991 tok  agree 6/8
+[120/200] contract 8626 (14797 chars) ...   26.0s     9418 tok  agree 5/8
+[121/200] contract 8941 (7705 chars) ...   13.6s     7641 tok  agree 7/8
+[122/200] contract 9361 (8266 chars) ...   18.5s     6544 tok  agree 6/8
+[123/200] contract 9377 (11619 chars) ...   19.7s    10195 tok  agree 6/8
+[124/200] contract 9437 (11286 chars) ...   19.9s    10044 tok  agree 7/8
+[125/200] contract 9505 (21164 chars) ...   19.0s     7541 tok  agree 8/8
+[126/200] contract 9562 (17884 chars) ...   19.7s    10335 tok  agree 6/8
+[127/200] contract 9650 (7426 chars) ...   16.0s     7318 tok  agree 8/8
+[128/200] contract 9702 (9717 chars) ...   18.8s     8995 tok  agree 5/8
+[129/200] contract 9791 (17162 chars) ...   13.3s     9904 tok  agree 7/8
+[130/200] contract 9857 (16151 chars) ...   24.6s    11128 tok  agree 6/8
+[131/200] contract 9882 (5625 chars) ...   14.8s     7702 tok  agree 7/8
+[132/200] contract 9892 (2969 chars) ...   20.2s     7483 tok  agree 7/8
+[133/200] contract 10226 (5296 chars) ...   13.0s     6817 tok  agree 7/8
+[134/200] contract 10537 (12660 chars) ...   11.5s     6826 tok  agree 7/8
+[135/200] contract 10569 (5759 chars) ...   26.2s    16233 tok  agree 7/8
+[136/200] contract 10985 (6750 chars) ...   25.2s    18578 tok  agree 8/8
+[137/200] contract 11024 (7001 chars) ...   25.7s     9257 tok  agree 6/8
+[138/200] contract 11030 (8199 chars) ...   17.9s     9074 tok  agree 8/8
+[139/200] contract 11099 (11490 chars) ...   16.0s     9634 tok  agree 8/8
+[140/200] contract 11261 (1301 chars) ...   19.3s     6659 tok  agree 5/8
+[141/200] contract 11266 (28109 chars) ...   15.7s    12543 tok  agree 5/8
+[142/200] contract 11354 (26276 chars) ...   16.7s    11033 tok  agree 7/8
+[143/200] contract 11585 (16253 chars) ...   17.2s     9224 tok  agree 6/8
+[144/200] contract 11618 (11514 chars) ...   17.8s    10118 tok  agree 5/8
+[145/200] contract 12167 (4526 chars) ...   16.6s    14785 tok  agree 8/8
+[146/200] contract 12212 (11928 chars) ...   17.1s    10141 tok  agree 8/8
+[147/200] contract 12302 (9501 chars) ...  201.9s        0 tok  agree 5/8
+[148/200] contract 12377 (8287 chars) ...   28.7s    10018 tok  agree 7/8
+[149/200] contract 12404 (22547 chars) ...   26.1s    11588 tok  agree 4/8
+[150/200] contract 12589 (2429 chars) ...   16.2s     6932 tok  agree 8/8
+[151/200] contract 12648 (5202 chars) ...   16.8s    13359 tok  agree 6/8
+[152/200] contract 12653 (7121 chars) ...   16.0s     6884 tok  agree 7/8
+[153/200] contract 12886 (10886 chars) ...   21.0s     7833 tok  agree 5/8
+[154/200] contract 12910 (6404 chars) ...   16.2s     8500 tok  agree 7/8
+[155/200] contract 13172 (6948 chars) ...   14.8s     7293 tok  agree 7/8
+[156/200] contract 13255 (11938 chars) ...   10.9s     7780 tok  agree 8/8
+[157/200] contract 13394 (10639 chars) ...   25.9s     9231 tok  agree 6/8
+[158/200] contract 13707 (13360 chars) ...   20.2s     9608 tok  agree 8/8
+[159/200] contract 13726 (17015 chars) ...   13.4s     9730 tok  agree 6/8
+[160/200] contract 13967 (9860 chars) ...   27.3s    17194 tok  agree 7/8
+[161/200] contract 14274 (15727 chars) ...   10.6s     6215 tok  agree 8/8
+[162/200] contract 14288 (11976 chars) ...   17.4s    10354 tok  agree 5/8
+[163/200] contract 14499 (22280 chars) ...   18.8s    14346 tok  agree 6/8
+[164/200] contract 14546 (10204 chars) ...   25.9s    16838 tok  agree 8/8
+[165/200] contract 14953 (5390 chars) ...   22.2s    16969 tok  agree 7/8
+[166/200] contract 15838 (10102 chars) ...   27.2s    19749 tok  agree 7/8
+[167/200] contract 15980 (16190 chars) ...   13.0s     6553 tok  agree 8/8
+[168/200] contract 16147 (5144 chars) ...   13.0s     6877 tok  agree 7/8
+[169/200] contract 16674 (11815 chars) ...   13.6s     8200 tok  agree 8/8
+[170/200] contract 16767 (2715 chars) ...   21.8s    14556 tok  agree 6/8
+[171/200] contract 16804 (11155 chars) ...   18.2s    10079 tok  agree 6/8
+[172/200] contract 17045 (27553 chars) ...   17.6s    11353 tok  agree 3/8
+[173/200] contract 17347 (10714 chars) ...   24.6s     8500 tok  agree 7/8
+[174/200] contract 17922 (5133 chars) ...   19.7s    16965 tok  agree 8/8
+[175/200] contract 18212 (16085 chars) ...   16.4s     9787 tok  agree 8/8
+[176/200] contract 18332 (11327 chars) ...Traceback (most recent call last):
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 691, in <module>
+    main()
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 533, in main
+    envelope, wall, err = call_claude(build_prompt(s, args.slice, preamble), args.model, args.effort,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 416, in call_claude
+    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['claude', '-p', '--output-format', 'json', '--model', 'claude-opus-5', '--effort', 'high', '--tools', '', '--system-prompt', 'You are a smart contract security auditor. You classify Solidity source code against the first 8 categories of the DASP Top 10 taxonomy.\n\nFor each category, decide whether the contract contains at least one instance of that vulnerability class. A minimal example of each follows - match the shape, not the identifier names.\n\n1. Reentrancy - an external call hands control to the callee before state is settled.\n    function withdraw() public {\n        uint b = bal[msg.sender];\n        (bool ok, ) = msg.sender.call{value: b}("");   // callee regains control here\n        bal[msg.sender] = 0;                           // ...and this runs too late\n    }\n   Also counts: ERC777/ERC721 hooks, tokenFallback, or any callback into untrusted code\n   before the caller\'s own bookkeeping is finished.\n\n2. Access Control - a state-changing or fund-moving path with no authorization gate.\n    function setOwner(address o) public { owner = o; }          // anyone becomes owner\n    function kill() public { selfdestruct(msg.sender); }        // unprotected selfdestruct\n    function withdraw() public { require(tx.origin == owner); } // tx.origin is phishable\n   Also counts: an initialize() callable twice, delegatecall to a caller-supplied address,\n   a missing modifier on one function of an otherwise-guarded set.\n\n3. Arithmetic - overflow, underflow, or truncation that changes a value.\n    // solc < 0.8.0 with no SafeMath:\n    function transfer(address to, uint v) public {\n        bal[msg.sender] -= v;                 // v > balance underflows to a huge number\n        bal[to] += v;\n    }\n    uint reward = amount * rate / TOTAL;      // multiplication overflows, or / truncates to 0\n   Also counts: an unchecked { } block on 0.8+ doing arithmetic on user input.\n\n4. Unchecked Return Values - a low-level call or non-reverting token op whose result is dropped.\n    msg.sender.send(amount);                  // returns bool, ignored\n    addr.call{value: v}("");                  // returns (bool, bytes), ignored\n    token.transfer(to, amount);               // ERC20 that returns false instead of reverting\n\n5. DoS - one participant, or one large input, can block the whole contract.\n    for (uint i = 0; i < investors.length; i++)   // unbounded storage array\n        investors[i].transfer(amt);               // one reverting payee freezes everyone\n   Also counts: a require() inside a loop over user-controlled data, push-payment to an\n   address that can reject, or an owner-only unlock that can never be reached.\n\n6. Bad Randomness - a value a miner or validator can see or influence used as a secret.\n    uint winner = uint(keccak256(abi.encodePacked(\n        block.timestamp, blockhash(block.number - 1), block.difficulty\n    ))) % players.length;\n   Also counts: block.number, block.coinbase, or a seed committed in a prior transaction.\n\n7. Front Running - the mempool reveals enough to profit by reordering.\n    function approve(address s, uint v) public { allowance[msg.sender][s] = v; }\n        // the classic ERC20 allowance race: the spender front-runs the change\n    function claim(bytes32 answer) public { ... }   // answer is public before it lands\n   Also counts: unprotected swaps or auctions with no slippage bound or commit-reveal.\n\n8. Time manipulation - block time or height is a decision variable, not just a record.\n    require(block.timestamp >= saleStart);      // a miner can nudge this by seconds\n    if (now % 15 == 0) winner = msg.sender;     // timestamp drives the outcome\n   Also counts: lock periods, deadlines, or payout schedules gated on block.timestamp /\n   block.number where a small shift is worth money.\n\nHow to set your threshold:\n\nYou are being compared against a consensus of six static analyzers (MAIAN, Mythril, Semgrep, Slither, Solhint, VeriSmart) mapped onto these categories. Match that decision boundary. A detector fires when the vulnerable *pattern* is present and nothing in the code visibly neutralises it - it does not require you to write the exploit first. Mark 1 when the pattern is present and not demonstrably mitigated; mark 0 only when the code actively prevents it (a guard, a reentrancy lock, SafeMath, a bounded loop) or the construct is simply absent.\n\nConcretely, these all warrant a 1:\n- Reentrancy: any call into a non-trusted address - .call/.send/.transfer with a value, a token hook, a callback - with ANY state write or event emission after it. Event-after-call counts. So does a call inside a loop.\n- Access Control: any external or public state-changing function reachable with no modifier and no require on the caller. Also owner setters with no zero-address check, and any selfdestruct, delegatecall, or upgrade path.\n- Arithmetic: on solc < 0.8.0, any +, -, or * on a value a caller influences, unless every such operation routes through SafeMath. On 0.8+, any unchecked block. Division before multiplication counts as truncation.\n- Unchecked Return Values: in this corpus the label tracks the presence of a raw low-level call. Mark 1 when the contract contains .call(, .call{, .call., .callcode or .delegatecall anywhere, including inside a helper library, whether or not the returned bool is checked. A contract whose only external calls are .send(), .transfer(), approve() or ERC20 transfer/transferFrom is normally 0.\n- DoS: mark 1 for any of three shapes - a while loop; a for/while loop whose body performs a .send/.transfer/.call; or a push payment guarded by if (!addr.send(...)) or assert(addr.send(...)), where one failing payee blocks the flow. A plain for loop over a caller-supplied argument, an owner-only batch, a fixed bound, or a bare require is 0.\n- Bad Randomness: mark 1 when blockhash, block.difficulty, block.prevrandao or block.coinbase is used at all, when block.number takes part in arithmetic that derives a value or an index, or when a hash (keccak256/sha3) is computed over a block value or timestamp. A plain comparison against block.number, such as a sale window or a lock period, is usually not marked in this corpus: mark 0 unless one of the shapes above is present.\n- Front Running: the ERC20 approve allowance race, or a function whose payoff demonstrably depends on landing before someone else - auctions, first-come rewards, swaps without a slippage bound. A payable function, a stored price, or ordinary state updates are not front running by themselves.\n- Time manipulation: block.timestamp or now deciding a payout, lock, deadline or eligibility window. Recording or emitting a timestamp is not enough, and a contract that only uses block.number belongs to Bad Randomness rather than here.\n\nBase rates in this corpus: Access Control 75%, Reentrancy 51%, Arithmetic 43%, Time manipulation 28%, Unchecked Return Values 27%, DoS 17%, Bad Randomness 3%, Front Running 3%. The last two are rare: mark them only on specific evidence.\n\nCalibration: contracts in this corpus carry 2.4 categories on average, and many carry four or more. If you have marked fewer than two, walk the eight categories again before answering - a missed pattern is the more common error, not an over-call.\n\nRules:\n- Judge only the source you are given. Do not assume unseen code.\n- Consider all eight categories in order. Do not skip one because the contract "looks clean".\n- A category is 1 if the vulnerability is present, 0 if not. Multiple categories may be 1 for the same contract.\n- The examples above are minimal on purpose. Real instances are spread across functions, hidden behind modifiers and inheritance, or reachable only through a helper - match the underlying shape, not the surface syntax.\n- Give a confidence in [0,1] per category and one short reason per category you mark 1.\n- Reply with the JSON object only.', '--json-schema', '{"type": "object", "properties": {"labels": {"type": "object", "properties": {"Reentrancy": {"type": "integer", "enum": [0, 1]}, "Access Control": {"type": "integer", "enum": [0, 1]}, "Arithmetic": {"type": "integer", "enum": [0, 1]}, "Unchecked Return Values": {"type": "integer", "enum": [0, 1]}, "DoS": {"type": "integer", "enum": [0, 1]}, "Bad Randomness": {"type": "integer", "enum": [0, 1]}, "Front Running": {"type": "integer", "enum": [0, 1]}, "Time manipulation": {"type": "integer", "enum": [0, 1]}}, "required": ["Reentrancy", "Access Control", "Arithmetic", "Unchecked Return Values", "DoS", "Bad Randomness", "Front Running", "Time manipulation"], "additionalProperties": false}, "confidence": {"type": "object", "properties": {"Reentrancy": {"type": "number"}, "Access Control": {"type": "number"}, "Arithmetic": {"type": "number"}, "Unchecked Return Values": {"type": "number"}, "DoS": {"type": "number"}, "Bad Randomness": {"type": "number"}, "Front Running": {"type": "number"}, "Time manipulation": {"type": "number"}}, "required": ["Reentrancy", "Access Control", "Arithmetic", "Unchecked Return Values", "DoS", "Bad Randomness", "Front Running", "Time manipulation"], "additionalProperties": false}, "reasons": {"type": "object", "description": "category -> one-sentence justification, only for categories marked 1", "additionalProperties": {"type": "string"}}}, "required": ["labels", "confidence", "reasons"], "additionalProperties": false}', '--disable-slash-commands', '--strict-mcp-config', '--no-session-persistence']' timed out after 900 seconds
+pre-slice: 2311110 -> 1508422 chars (65.3%) across 200 contracts
+
+resuming from /Users/sj_ag77/AnchorSlice/dive-llm-eval/results/revision/repeats/anchorslice_run2.json.partial: 175 contracts already done
+[1/25] contract 18332 (11327 chars) ...  434.2s     9936 tok  agree 6/8
+[2/25] contract 18348 (16940 chars) ...  894.1s    10201 tok  agree 5/8
+[3/25] contract 18773 (9981 chars) ...   93.7s     7268 tok  agree 8/8
+[4/25] contract 18836 (10862 chars) ...Traceback (most recent call last):
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 691, in <module>
+    main()
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 533, in main
+    envelope, wall, err = call_claude(build_prompt(s, args.slice, preamble), args.model, args.effort,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 416, in call_claude
+    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['claude', '-p', '--output-format', 'json', '--model', 'claude-opus-5', '--effort', 'high', '--tools', '', '--system-prompt', 'You are a smart contract security auditor. You classify Solidity source code against the first 8 categories of the DASP Top 10 taxonomy.\n\nFor each category, decide whether the contract contains at least one instance of that vulnerability class. A minimal example of each follows - match the shape, not the identifier names.\n\n1. Reentrancy - an external call hands control to the callee before state is settled.\n    function withdraw() public {\n        uint b = bal[msg.sender];\n        (bool ok, ) = msg.sender.call{value: b}("");   // callee regains control here\n        bal[msg.sender] = 0;                           // ...and this runs too late\n    }\n   Also counts: ERC777/ERC721 hooks, tokenFallback, or any callback into untrusted code\n   before the caller\'s own bookkeeping is finished.\n\n2. Access Control - a state-changing or fund-moving path with no authorization gate.\n    function setOwner(address o) public { owner = o; }          // anyone becomes owner\n    function kill() public { selfdestruct(msg.sender); }        // unprotected selfdestruct\n    function withdraw() public { require(tx.origin == owner); } // tx.origin is phishable\n   Also counts: an initialize() callable twice, delegatecall to a caller-supplied address,\n   a missing modifier on one function of an otherwise-guarded set.\n\n3. Arithmetic - overflow, underflow, or truncation that changes a value.\n    // solc < 0.8.0 with no SafeMath:\n    function transfer(address to, uint v) public {\n        bal[msg.sender] -= v;                 // v > balance underflows to a huge number\n        bal[to] += v;\n    }\n    uint reward = amount * rate / TOTAL;      // multiplication overflows, or / truncates to 0\n   Also counts: an unchecked { } block on 0.8+ doing arithmetic on user input.\n\n4. Unchecked Return Values - a low-level call or non-reverting token op whose result is dropped.\n    msg.sender.send(amount);                  // returns bool, ignored\n    addr.call{value: v}("");                  // returns (bool, bytes), ignored\n    token.transfer(to, amount);               // ERC20 that returns false instead of reverting\n\n5. DoS - one participant, or one large input, can block the whole contract.\n    for (uint i = 0; i < investors.length; i++)   // unbounded storage array\n        investors[i].transfer(amt);               // one reverting payee freezes everyone\n   Also counts: a require() inside a loop over user-controlled data, push-payment to an\n   address that can reject, or an owner-only unlock that can never be reached.\n\n6. Bad Randomness - a value a miner or validator can see or influence used as a secret.\n    uint winner = uint(keccak256(abi.encodePacked(\n        block.timestamp, blockhash(block.number - 1), block.difficulty\n    ))) % players.length;\n   Also counts: block.number, block.coinbase, or a seed committed in a prior transaction.\n\n7. Front Running - the mempool reveals enough to profit by reordering.\n    function approve(address s, uint v) public { allowance[msg.sender][s] = v; }\n        // the classic ERC20 allowance race: the spender front-runs the change\n    function claim(bytes32 answer) public { ... }   // answer is public before it lands\n   Also counts: unprotected swaps or auctions with no slippage bound or commit-reveal.\n\n8. Time manipulation - block time or height is a decision variable, not just a record.\n    require(block.timestamp >= saleStart);      // a miner can nudge this by seconds\n    if (now % 15 == 0) winner = msg.sender;     // timestamp drives the outcome\n   Also counts: lock periods, deadlines, or payout schedules gated on block.timestamp /\n   block.number where a small shift is worth money.\n\nHow to set your threshold:\n\nYou are being compared against a consensus of six static analyzers (MAIAN, Mythril, Semgrep, Slither, Solhint, VeriSmart) mapped onto these categories. Match that decision boundary. A detector fires when the vulnerable *pattern* is present and nothing in the code visibly neutralises it - it does not require you to write the exploit first. Mark 1 when the pattern is present and not demonstrably mitigated; mark 0 only when the code actively prevents it (a guard, a reentrancy lock, SafeMath, a bounded loop) or the construct is simply absent.\n\nConcretely, these all warrant a 1:\n- Reentrancy: any call into a non-trusted address - .call/.send/.transfer with a value, a token hook, a callback - with ANY state write or event emission after it. Event-after-call counts. So does a call inside a loop.\n- Access Control: any external or public state-changing function reachable with no modifier and no require on the caller. Also owner setters with no zero-address check, and any selfdestruct, delegatecall, or upgrade path.\n- Arithmetic: on solc < 0.8.0, any +, -, or * on a value a caller influences, unless every such operation routes through SafeMath. On 0.8+, any unchecked block. Division before multiplication counts as truncation.\n- Unchecked Return Values: in this corpus the label tracks the presence of a raw low-level call. Mark 1 when the contract contains .call(, .call{, .call., .callcode or .delegatecall anywhere, including inside a helper library, whether or not the returned bool is checked. A contract whose only external calls are .send(), .transfer(), approve() or ERC20 transfer/transferFrom is normally 0.\n- DoS: mark 1 for any of three shapes - a while loop; a for/while loop whose body performs a .send/.transfer/.call; or a push payment guarded by if (!addr.send(...)) or assert(addr.send(...)), where one failing payee blocks the flow. A plain for loop over a caller-supplied argument, an owner-only batch, a fixed bound, or a bare require is 0.\n- Bad Randomness: mark 1 when blockhash, block.difficulty, block.prevrandao or block.coinbase is used at all, when block.number takes part in arithmetic that derives a value or an index, or when a hash (keccak256/sha3) is computed over a block value or timestamp. A plain comparison against block.number, such as a sale window or a lock period, is usually not marked in this corpus: mark 0 unless one of the shapes above is present.\n- Front Running: the ERC20 approve allowance race, or a function whose payoff demonstrably depends on landing before someone else - auctions, first-come rewards, swaps without a slippage bound. A payable function, a stored price, or ordinary state updates are not front running by themselves.\n- Time manipulation: block.timestamp or now deciding a payout, lock, deadline or eligibility window. Recording or emitting a timestamp is not enough, and a contract that only uses block.number belongs to Bad Randomness rather than here.\n\nBase rates in this corpus: Access Control 75%, Reentrancy 51%, Arithmetic 43%, Time manipulation 28%, Unchecked Return Values 27%, DoS 17%, Bad Randomness 3%, Front Running 3%. The last two are rare: mark them only on specific evidence.\n\nCalibration: contracts in this corpus carry 2.4 categories on average, and many carry four or more. If you have marked fewer than two, walk the eight categories again before answering - a missed pattern is the more common error, not an over-call.\n\nRules:\n- Judge only the source you are given. Do not assume unseen code.\n- Consider all eight categories in order. Do not skip one because the contract "looks clean".\n- A category is 1 if the vulnerability is present, 0 if not. Multiple categories may be 1 for the same contract.\n- The examples above are minimal on purpose. Real instances are spread across functions, hidden behind modifiers and inheritance, or reachable only through a helper - match the underlying shape, not the surface syntax.\n- Give a confidence in [0,1] per category and one short reason per category you mark 1.\n- Reply with the JSON object only.', '--json-schema', '{"type": "object", "properties": {"labels": {"type": "object", "properties": {"Reentrancy": {"type": "integer", "enum": [0, 1]}, "Access Control": {"type": "integer", "enum": [0, 1]}, "Arithmetic": {"type": "integer", "enum": [0, 1]}, "Unchecked Return Values": {"type": "integer", "enum": [0, 1]}, "DoS": {"type": "integer", "enum": [0, 1]}, "Bad Randomness": {"type": "integer", "enum": [0, 1]}, "Front Running": {"type": "integer", "enum": [0, 1]}, "Time manipulation": {"type": "integer", "enum": [0, 1]}}, "required": ["Reentrancy", "Access Control", "Arithmetic", "Unchecked Return Values", "DoS", "Bad Randomness", "Front Running", "Time manipulation"], "additionalProperties": false}, "confidence": {"type": "object", "properties": {"Reentrancy": {"type": "number"}, "Access Control": {"type": "number"}, "Arithmetic": {"type": "number"}, "Unchecked Return Values": {"type": "number"}, "DoS": {"type": "number"}, "Bad Randomness": {"type": "number"}, "Front Running": {"type": "number"}, "Time manipulation": {"type": "number"}}, "required": ["Reentrancy", "Access Control", "Arithmetic", "Unchecked Return Values", "DoS", "Bad Randomness", "Front Running", "Time manipulation"], "additionalProperties": false}, "reasons": {"type": "object", "description": "category -> one-sentence justification, only for categories marked 1", "additionalProperties": {"type": "string"}}}, "required": ["labels", "confidence", "reasons"], "additionalProperties": false}', '--disable-slash-commands', '--strict-mcp-config', '--no-session-persistence']' timed out after 900 seconds
+pre-slice: 2311110 -> 1508422 chars (65.3%) across 200 contracts
+
+resuming from /Users/sj_ag77/AnchorSlice/dive-llm-eval/results/revision/repeats/anchorslice_run2.json.partial: 178 contracts already done
+[1/22] contract 18836 (10862 chars) ...   19.5s     9820 tok  agree 6/8
+[2/22] contract 18862 (12173 chars) ...  201.5s        0 tok  agree 8/8
+[3/22] contract 18953 (13122 chars) ...  252.5s        0 tok  agree 8/8
+[4/22] contract 19056 (5147 chars) ...Traceback (most recent call last):
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 691, in <module>
+    main()
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 533, in main
+    envelope, wall, err = call_claude(build_prompt(s, args.slice, preamble), args.model, args.effort,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 416, in call_claude
+    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['claude', '-p', '--output-format', 'json', '--model', 'claude-opus-5', '--effort', 'high', '--tools', '', '--system-prompt', 'You are a smart contract security auditor. You classify Solidity source code against the first 8 categories of the DASP Top 10 taxonomy.\n\nFor each category, decide whether the contract contains at least one instance of that vulnerability class. A minimal example of each follows - match the shape, not the identifier names.\n\n1. Reentrancy - an external call hands control to the callee before state is settled.\n    function withdraw() public {\n        uint b = bal[msg.sender];\n        (bool ok, ) = msg.sender.call{value: b}("");   // callee regains control here\n        bal[msg.sender] = 0;                           // ...and this runs too late\n    }\n   Also counts: ERC777/ERC721 hooks, tokenFallback, or any callback into untrusted code\n   before the caller\'s own bookkeeping is finished.\n\n2. Access Control - a state-changing or fund-moving path with no authorization gate.\n    function setOwner(address o) public { owner = o; }          // anyone becomes owner\n    function kill() public { selfdestruct(msg.sender); }        // unprotected selfdestruct\n    function withdraw() public { require(tx.origin == owner); } // tx.origin is phishable\n   Also counts: an initialize() callable twice, delegatecall to a caller-supplied address,\n   a missing modifier on one function of an otherwise-guarded set.\n\n3. Arithmetic - overflow, underflow, or truncation that changes a value.\n    // solc < 0.8.0 with no SafeMath:\n    function transfer(address to, uint v) public {\n        bal[msg.sender] -= v;                 // v > balance underflows to a huge number\n        bal[to] += v;\n    }\n    uint reward = amount * rate / TOTAL;      // multiplication overflows, or / truncates to 0\n   Also counts: an unchecked { } block on 0.8+ doing arithmetic on user input.\n\n4. Unchecked Return Values - a low-level call or non-reverting token op whose result is dropped.\n    msg.sender.send(amount);                  // returns bool, ignored\n    addr.call{value: v}("");                  // returns (bool, bytes), ignored\n    token.transfer(to, amount);               // ERC20 that returns false instead of reverting\n\n5. DoS - one participant, or one large input, can block the whole contract.\n    for (uint i = 0; i < investors.length; i++)   // unbounded storage array\n        investors[i].transfer(amt);               // one reverting payee freezes everyone\n   Also counts: a require() inside a loop over user-controlled data, push-payment to an\n   address that can reject, or an owner-only unlock that can never be reached.\n\n6. Bad Randomness - a value a miner or validator can see or influence used as a secret.\n    uint winner = uint(keccak256(abi.encodePacked(\n        block.timestamp, blockhash(block.number - 1), block.difficulty\n    ))) % players.length;\n   Also counts: block.number, block.coinbase, or a seed committed in a prior transaction.\n\n7. Front Running - the mempool reveals enough to profit by reordering.\n    function approve(address s, uint v) public { allowance[msg.sender][s] = v; }\n        // the classic ERC20 allowance race: the spender front-runs the change\n    function claim(bytes32 answer) public { ... }   // answer is public before it lands\n   Also counts: unprotected swaps or auctions with no slippage bound or commit-reveal.\n\n8. Time manipulation - block time or height is a decision variable, not just a record.\n    require(block.timestamp >= saleStart);      // a miner can nudge this by seconds\n    if (now % 15 == 0) winner = msg.sender;     // timestamp drives the outcome\n   Also counts: lock periods, deadlines, or payout schedules gated on block.timestamp /\n   block.number where a small shift is worth money.\n\nHow to set your threshold:\n\nYou are being compared against a consensus of six static analyzers (MAIAN, Mythril, Semgrep, Slither, Solhint, VeriSmart) mapped onto these categories. Match that decision boundary. A detector fires when the vulnerable *pattern* is present and nothing in the code visibly neutralises it - it does not require you to write the exploit first. Mark 1 when the pattern is present and not demonstrably mitigated; mark 0 only when the code actively prevents it (a guard, a reentrancy lock, SafeMath, a bounded loop) or the construct is simply absent.\n\nConcretely, these all warrant a 1:\n- Reentrancy: any call into a non-trusted address - .call/.send/.transfer with a value, a token hook, a callback - with ANY state write or event emission after it. Event-after-call counts. So does a call inside a loop.\n- Access Control: any external or public state-changing function reachable with no modifier and no require on the caller. Also owner setters with no zero-address check, and any selfdestruct, delegatecall, or upgrade path.\n- Arithmetic: on solc < 0.8.0, any +, -, or * on a value a caller influences, unless every such operation routes through SafeMath. On 0.8+, any unchecked block. Division before multiplication counts as truncation.\n- Unchecked Return Values: in this corpus the label tracks the presence of a raw low-level call. Mark 1 when the contract contains .call(, .call{, .call., .callcode or .delegatecall anywhere, including inside a helper library, whether or not the returned bool is checked. A contract whose only external calls are .send(), .transfer(), approve() or ERC20 transfer/transferFrom is normally 0.\n- DoS: mark 1 for any of three shapes - a while loop; a for/while loop whose body performs a .send/.transfer/.call; or a push payment guarded by if (!addr.send(...)) or assert(addr.send(...)), where one failing payee blocks the flow. A plain for loop over a caller-supplied argument, an owner-only batch, a fixed bound, or a bare require is 0.\n- Bad Randomness: mark 1 when blockhash, block.difficulty, block.prevrandao or block.coinbase is used at all, when block.number takes part in arithmetic that derives a value or an index, or when a hash (keccak256/sha3) is computed over a block value or timestamp. A plain comparison against block.number, such as a sale window or a lock period, is usually not marked in this corpus: mark 0 unless one of the shapes above is present.\n- Front Running: the ERC20 approve allowance race, or a function whose payoff demonstrably depends on landing before someone else - auctions, first-come rewards, swaps without a slippage bound. A payable function, a stored price, or ordinary state updates are not front running by themselves.\n- Time manipulation: block.timestamp or now deciding a payout, lock, deadline or eligibility window. Recording or emitting a timestamp is not enough, and a contract that only uses block.number belongs to Bad Randomness rather than here.\n\nBase rates in this corpus: Access Control 75%, Reentrancy 51%, Arithmetic 43%, Time manipulation 28%, Unchecked Return Values 27%, DoS 17%, Bad Randomness 3%, Front Running 3%. The last two are rare: mark them only on specific evidence.\n\nCalibration: contracts in this corpus carry 2.4 categories on average, and many carry four or more. If you have marked fewer than two, walk the eight categories again before answering - a missed pattern is the more common error, not an over-call.\n\nRules:\n- Judge only the source you are given. Do not assume unseen code.\n- Consider all eight categories in order. Do not skip one because the contract "looks clean".\n- A category is 1 if the vulnerability is present, 0 if not. Multiple categories may be 1 for the same contract.\n- The examples above are minimal on purpose. Real instances are spread across functions, hidden behind modifiers and inheritance, or reachable only through a helper - match the underlying shape, not the surface syntax.\n- Give a confidence in [0,1] per category and one short reason per category you mark 1.\n- Reply with the JSON object only.', '--json-schema', '{"type": "object", "properties": {"labels": {"type": "object", "properties": {"Reentrancy": {"type": "integer", "enum": [0, 1]}, "Access Control": {"type": "integer", "enum": [0, 1]}, "Arithmetic": {"type": "integer", "enum": [0, 1]}, "Unchecked Return Values": {"type": "integer", "enum": [0, 1]}, "DoS": {"type": "integer", "enum": [0, 1]}, "Bad Randomness": {"type": "integer", "enum": [0, 1]}, "Front Running": {"type": "integer", "enum": [0, 1]}, "Time manipulation": {"type": "integer", "enum": [0, 1]}}, "required": ["Reentrancy", "Access Control", "Arithmetic", "Unchecked Return Values", "DoS", "Bad Randomness", "Front Running", "Time manipulation"], "additionalProperties": false}, "confidence": {"type": "object", "properties": {"Reentrancy": {"type": "number"}, "Access Control": {"type": "number"}, "Arithmetic": {"type": "number"}, "Unchecked Return Values": {"type": "number"}, "DoS": {"type": "number"}, "Bad Randomness": {"type": "number"}, "Front Running": {"type": "number"}, "Time manipulation": {"type": "number"}}, "required": ["Reentrancy", "Access Control", "Arithmetic", "Unchecked Return Values", "DoS", "Bad Randomness", "Front Running", "Time manipulation"], "additionalProperties": false}, "reasons": {"type": "object", "description": "category -> one-sentence justification, only for categories marked 1", "additionalProperties": {"type": "string"}}}, "required": ["labels", "confidence", "reasons"], "additionalProperties": false}', '--disable-slash-commands', '--strict-mcp-config', '--no-session-persistence']' timed out after 900 seconds
+pre-slice: 2311110 -> 1508422 chars (65.3%) across 200 contracts
+
+resuming from /Users/sj_ag77/AnchorSlice/dive-llm-eval/results/revision/repeats/anchorslice_run2.json.partial: 181 contracts already done
+[1/19] contract 19056 (5147 chars) ...Traceback (most recent call last):
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 691, in <module>
+    main()
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 533, in main
+    envelope, wall, err = call_claude(build_prompt(s, args.slice, preamble), args.model, args.effort,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 416, in call_claude
+    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['claude', '-p', '--output-format', 'json', '--model', 'claude-opus-5', '--effort', 'high', '--tools', '', '--system-prompt', 'You are a smart contract security auditor. You classify Solidity source code against the first 8 categories of the DASP Top 10 taxonomy.\n\nFor each category, decide whether the contract contains at least one instance of that vulnerability class. A minimal example of each follows - match the shape, not the identifier names.\n\n1. Reentrancy - an external call hands control to the callee before state is settled.\n    function withdraw() public {\n        uint b = bal[msg.sender];\n        (bool ok, ) = msg.sender.call{value: b}("");   // callee regains control here\n        bal[msg.sender] = 0;                           // ...and this runs too late\n    }\n   Also counts: ERC777/ERC721 hooks, tokenFallback, or any callback into untrusted code\n   before the caller\'s own bookkeeping is finished.\n\n2. Access Control - a state-changing or fund-moving path with no authorization gate.\n    function setOwner(address o) public { owner = o; }          // anyone becomes owner\n    function kill() public { selfdestruct(msg.sender); }        // unprotected selfdestruct\n    function withdraw() public { require(tx.origin == owner); } // tx.origin is phishable\n   Also counts: an initialize() callable twice, delegatecall to a caller-supplied address,\n   a missing modifier on one function of an otherwise-guarded set.\n\n3. Arithmetic - overflow, underflow, or truncation that changes a value.\n    // solc < 0.8.0 with no SafeMath:\n    function transfer(address to, uint v) public {\n        bal[msg.sender] -= v;                 // v > balance underflows to a huge number\n        bal[to] += v;\n    }\n    uint reward = amount * rate / TOTAL;      // multiplication overflows, or / truncates to 0\n   Also counts: an unchecked { } block on 0.8+ doing arithmetic on user input.\n\n4. Unchecked Return Values - a low-level call or non-reverting token op whose result is dropped.\n    msg.sender.send(amount);                  // returns bool, ignored\n    addr.call{value: v}("");                  // returns (bool, bytes), ignored\n    token.transfer(to, amount);               // ERC20 that returns false instead of reverting\n\n5. DoS - one participant, or one large input, can block the whole contract.\n    for (uint i = 0; i < investors.length; i++)   // unbounded storage array\n        investors[i].transfer(amt);               // one reverting payee freezes everyone\n   Also counts: a require() inside a loop over user-controlled data, push-payment to an\n   address that can reject, or an owner-only unlock that can never be reached.\n\n6. Bad Randomness - a value a miner or validator can see or influence used as a secret.\n    uint winner = uint(keccak256(abi.encodePacked(\n        block.timestamp, blockhash(block.number - 1), block.difficulty\n    ))) % players.length;\n   Also counts: block.number, block.coinbase, or a seed committed in a prior transaction.\n\n7. Front Running - the mempool reveals enough to profit by reordering.\n    function approve(address s, uint v) public { allowance[msg.sender][s] = v; }\n        // the classic ERC20 allowance race: the spender front-runs the change\n    function claim(bytes32 answer) public { ... }   // answer is public before it lands\n   Also counts: unprotected swaps or auctions with no slippage bound or commit-reveal.\n\n8. Time manipulation - block time or height is a decision variable, not just a record.\n    require(block.timestamp >= saleStart);      // a miner can nudge this by seconds\n    if (now % 15 == 0) winner = msg.sender;     // timestamp drives the outcome\n   Also counts: lock periods, deadlines, or payout schedules gated on block.timestamp /\n   block.number where a small shift is worth money.\n\nHow to set your threshold:\n\nYou are being compared against a consensus of six static analyzers (MAIAN, Mythril, Semgrep, Slither, Solhint, VeriSmart) mapped onto these categories. Match that decision boundary. A detector fires when the vulnerable *pattern* is present and nothing in the code visibly neutralises it - it does not require you to write the exploit first. Mark 1 when the pattern is present and not demonstrably mitigated; mark 0 only when the code actively prevents it (a guard, a reentrancy lock, SafeMath, a bounded loop) or the construct is simply absent.\n\nConcretely, these all warrant a 1:\n- Reentrancy: any call into a non-trusted address - .call/.send/.transfer with a value, a token hook, a callback - with ANY state write or event emission after it. Event-after-call counts. So does a call inside a loop.\n- Access Control: any external or public state-changing function reachable with no modifier and no require on the caller. Also owner setters with no zero-address check, and any selfdestruct, delegatecall, or upgrade path.\n- Arithmetic: on solc < 0.8.0, any +, -, or * on a value a caller influences, unless every such operation routes through SafeMath. On 0.8+, any unchecked block. Division before multiplication counts as truncation.\n- Unchecked Return Values: in this corpus the label tracks the presence of a raw low-level call. Mark 1 when the contract contains .call(, .call{, .call., .callcode or .delegatecall anywhere, including inside a helper library, whether or not the returned bool is checked. A contract whose only external calls are .send(), .transfer(), approve() or ERC20 transfer/transferFrom is normally 0.\n- DoS: mark 1 for any of three shapes - a while loop; a for/while loop whose body performs a .send/.transfer/.call; or a push payment guarded by if (!addr.send(...)) or assert(addr.send(...)), where one failing payee blocks the flow. A plain for loop over a caller-supplied argument, an owner-only batch, a fixed bound, or a bare require is 0.\n- Bad Randomness: mark 1 when blockhash, block.difficulty, block.prevrandao or block.coinbase is used at all, when block.number takes part in arithmetic that derives a value or an index, or when a hash (keccak256/sha3) is computed over a block value or timestamp. A plain comparison against block.number, such as a sale window or a lock period, is usually not marked in this corpus: mark 0 unless one of the shapes above is present.\n- Front Running: the ERC20 approve allowance race, or a function whose payoff demonstrably depends on landing before someone else - auctions, first-come rewards, swaps without a slippage bound. A payable function, a stored price, or ordinary state updates are not front running by themselves.\n- Time manipulation: block.timestamp or now deciding a payout, lock, deadline or eligibility window. Recording or emitting a timestamp is not enough, and a contract that only uses block.number belongs to Bad Randomness rather than here.\n\nBase rates in this corpus: Access Control 75%, Reentrancy 51%, Arithmetic 43%, Time manipulation 28%, Unchecked Return Values 27%, DoS 17%, Bad Randomness 3%, Front Running 3%. The last two are rare: mark them only on specific evidence.\n\nCalibration: contracts in this corpus carry 2.4 categories on average, and many carry four or more. If you have marked fewer than two, walk the eight categories again before answering - a missed pattern is the more common error, not an over-call.\n\nRules:\n- Judge only the source you are given. Do not assume unseen code.\n- Consider all eight categories in order. Do not skip one because the contract "looks clean".\n- A category is 1 if the vulnerability is present, 0 if not. Multiple categories may be 1 for the same contract.\n- The examples above are minimal on purpose. Real instances are spread across functions, hidden behind modifiers and inheritance, or reachable only through a helper - match the underlying shape, not the surface syntax.\n- Give a confidence in [0,1] per category and one short reason per category you mark 1.\n- Reply with the JSON object only.', '--json-schema', '{"type": "object", "properties": {"labels": {"type": "object", "properties": {"Reentrancy": {"type": "integer", "enum": [0, 1]}, "Access Control": {"type": "integer", "enum": [0, 1]}, "Arithmetic": {"type": "integer", "enum": [0, 1]}, "Unchecked Return Values": {"type": "integer", "enum": [0, 1]}, "DoS": {"type": "integer", "enum": [0, 1]}, "Bad Randomness": {"type": "integer", "enum": [0, 1]}, "Front Running": {"type": "integer", "enum": [0, 1]}, "Time manipulation": {"type": "integer", "enum": [0, 1]}}, "required": ["Reentrancy", "Access Control", "Arithmetic", "Unchecked Return Values", "DoS", "Bad Randomness", "Front Running", "Time manipulation"], "additionalProperties": false}, "confidence": {"type": "object", "properties": {"Reentrancy": {"type": "number"}, "Access Control": {"type": "number"}, "Arithmetic": {"type": "number"}, "Unchecked Return Values": {"type": "number"}, "DoS": {"type": "number"}, "Bad Randomness": {"type": "number"}, "Front Running": {"type": "number"}, "Time manipulation": {"type": "number"}}, "required": ["Reentrancy", "Access Control", "Arithmetic", "Unchecked Return Values", "DoS", "Bad Randomness", "Front Running", "Time manipulation"], "additionalProperties": false}, "reasons": {"type": "object", "description": "category -> one-sentence justification, only for categories marked 1", "additionalProperties": {"type": "string"}}}, "required": ["labels", "confidence", "reasons"], "additionalProperties": false}', '--disable-slash-commands', '--strict-mcp-config', '--no-session-persistence']' timed out after 900 seconds
+pre-slice: 2311110 -> 1508422 chars (65.3%) across 200 contracts
+
+resuming from /Users/sj_ag77/AnchorSlice/dive-llm-eval/results/revision/repeats/anchorslice_run2.json.partial: 181 contracts already done
+[1/19] contract 19056 (5147 chars) ...Traceback (most recent call last):
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 691, in <module>
+    main()
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 533, in main
+    envelope, wall, err = call_claude(build_prompt(s, args.slice, preamble), args.model, args.effort,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sj_ag77/AnchorSlice/dive-llm-eval/run_eval.py", line 416, in call_claude
+    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['claude', '-p', '--output-format', 'json', '--model', 'claude-opus-5', '--effort', 'high', '--tools', '', '--system-prompt', 'You are a smart contract security auditor. You classify Solidity source code against the first 8 categories of the DASP Top 10 taxonomy.\n\nFor each category, decide whether the contract contains at least one instance of that vulnerability class. A minimal example of each follows - match the shape, not the identifier names.\n\n1. Reentrancy - an external call hands control to the callee before state is settled.\n    function withdraw() public {\n        uint b = bal[msg.sender];\n        (bool ok, ) = msg.sender.call{value: b}("");   // callee regains control here\n        bal[msg.sender] = 0;                           // ...and this runs too late\n    }\n   Also counts: ERC777/ERC721 hooks, tokenFallback, or any callback into untrusted code\n   before the caller\'s own bookkeeping is finished.\n\n2. Access Control - a state-changing or fund-moving path with no authorization gate.\n    function setOwner(address o) public { owner = o; }          // anyone becomes owner\n    function kill() public { selfdestruct(msg.sender); }        // unprotected selfdestruct\n    function withdraw() public { require(tx.origin == owner); } // tx.origin is phishable\n   Also counts: an initialize() callable twice, delegatecall to a caller-supplied address,\n   a missing modifier on one function of an otherwise-guarded set.\n\n3. Arithmetic - overflow, underflow, or truncation that changes a value.\n    // solc < 0.8.0 with no SafeMath:\n    function transfer(address to, uint v) public {\n        bal[msg.sender] -= v;                 // v > balance underflows to a huge number\n        bal[to] += v;\n    }\n    uint reward = amount * rate / TOTAL;      // multiplication overflows, or / truncates to 0\n   Also counts: an unchecked { } block on 0.8+ doing arithmetic on user input.\n\n4. Unchecked Return Values - a low-level call or non-reverting token op whose result is dropped.\n    msg.sender.send(amount);                  // returns bool, ignored\n    addr.call{value: v}("");                  // returns (bool, bytes), ignored\n    token.transfer(to, amount);               // ERC20 that returns false instead of reverting\n\n5. DoS - one participant, or one large input, can block the whole contract.\n    for (uint i = 0; i < investors.length; i++)   // unbounded storage array\n        investors[i].transfer(amt);               // one reverting payee freezes everyone\n   Also counts: a require() inside a loop over user-controlled data, push-payment to an\n   address that can reject, or an owner-only unlock that can never be reached.\n\n6. Bad Randomness - a value a miner or validator can see or influence used as a secret.\n    uint winner = uint(keccak256(abi.encodePacked(\n        block.timestamp, blockhash(block.number - 1), block.difficulty\n    ))) % players.length;\n   Also counts: block.number, block.coinbase, or a seed committed in a prior transaction.\n\n7. Front Running - the mempool reveals enough to profit by reordering.\n    function approve(address s, uint v) public { allowance[msg.sender][s] = v; }\n        // the classic ERC20 allowance race: the spender front-runs the change\n    function claim(bytes32 answer) public { ... }   // answer is public before it lands\n   Also counts: unprotected swaps or auctions with no slippage bound or commit-reveal.\n\n8. Time manipulation - block time or height is a decision variable, not just a record.\n    require(block.timestamp >= saleStart);      // a miner can nudge this by seconds\n    if (now % 15 == 0) winner = msg.sender;     // timestamp drives the outcome\n   Also counts: lock periods, deadlines, or payout schedules gated on block.timestamp /\n   block.number where a small shift is worth money.\n\nHow to set your threshold:\n\nYou are being compared against a consensus of six static analyzers (MAIAN, Mythril, Semgrep, Slither, Solhint, VeriSmart) mapped onto these categories. Match that decision boundary. A detector fires when the vulnerable *pattern* is present and nothing in the code visibly neutralises it - it does not require you to write the exploit first. Mark 1 when the pattern is present and not demonstrably mitigated; mark 0 only when the code actively prevents it (a guard, a reentrancy lock, SafeMath, a bounded loop) or the construct is simply absent.\n\nConcretely, these all warrant a 1:\n- Reentrancy: any call into a non-trusted address - .call/.send/.transfer with a value, a token hook, a callback - with ANY state write or event emission after it. Event-after-call counts. So does a call inside a loop.\n- Access Control: any external or public state-changing function reachable with no modifier and no require on the caller. Also owner setters with no zero-address check, and any selfdestruct, delegatecall, or upgrade path.\n- Arithmetic: on solc < 0.8.0, any +, -, or * on a value a caller influences, unless every such operation routes through SafeMath. On 0.8+, any unchecked block. Division before multiplication counts as truncation.\n- Unchecked Return Values: in this corpus the label tracks the presence of a raw low-level call. Mark 1 when the contract contains .call(, .call{, .call., .callcode or .delegatecall anywhere, including inside a helper library, whether or not the returned bool is checked. A contract whose only external calls are .send(), .transfer(), approve() or ERC20 transfer/transferFrom is normally 0.\n- DoS: mark 1 for any of three shapes - a while loop; a for/while loop whose body performs a .send/.transfer/.call; or a push payment guarded by if (!addr.send(...)) or assert(addr.send(...)), where one failing payee blocks the flow. A plain for loop over a caller-supplied argument, an owner-only batch, a fixed bound, or a bare require is 0.\n- Bad Randomness: mark 1 when blockhash, block.difficulty, block.prevrandao or block.coinbase is used at all, when block.number takes part in arithmetic that derives a value or an index, or when a hash (keccak256/sha3) is computed over a block value or timestamp. A plain comparison against block.number, such as a sale window or a lock period, is usually not marked in this corpus: mark 0 unless one of the shapes above is present.\n- Front Running: the ERC20 approve allowance race, or a function whose payoff demonstrably depends on landing before someone else - auctions, first-come rewards, swaps without a slippage bound. A payable function, a stored price, or ordinary state updates are not front running by themselves.\n- Time manipulation: block.timestamp or now deciding a payout, lock, deadline or eligibility window. Recording or emitting a timestamp is not enough, and a contract that only uses block.number belongs to Bad Randomness rather than here.\n\nBase rates in this corpus: Access Control 75%, Reentrancy 51%, Arithmetic 43%, Time manipulation 28%, Unchecked Return Values 27%, DoS 17%, Bad Randomness 3%, Front Running 3%. The last two are rare: mark them only on specific evidence.\n\nCalibration: contracts in this corpus carry 2.4 categories on average, and many carry four or more. If you have marked fewer than two, walk the eight categories again before answering - a missed pattern is the more common error, not an over-call.\n\nRules:\n- Judge only the source you are given. Do not assume unseen code.\n- Consider all eight categories in order. Do not skip one because the contract "looks clean".\n- A category is 1 if the vulnerability is present, 0 if not. Multiple categories may be 1 for the same contract.\n- The examples above are minimal on purpose. Real instances are spread across functions, hidden behind modifiers and inheritance, or reachable only through a helper - match the underlying shape, not the surface syntax.\n- Give a confidence in [0,1] per category and one short reason per category you mark 1.\n- Reply with the JSON object only.', '--json-schema', '{"type": "object", "properties": {"labels": {"type": "object", "properties": {"Reentrancy": {"type": "integer", "enum": [0, 1]}, "Access Control": {"type": "integer", "enum": [0, 1]}, "Arithmetic": {"type": "integer", "enum": [0, 1]}, "Unchecked Return Values": {"type": "integer", "enum": [0, 1]}, "DoS": {"type": "integer", "enum": [0, 1]}, "Bad Randomness": {"type": "integer", "enum": [0, 1]}, "Front Running": {"type": "integer", "enum": [0, 1]}, "Time manipulation": {"type": "integer", "enum": [0, 1]}}, "required": ["Reentrancy", "Access Control", "Arithmetic", "Unchecked Return Values", "DoS", "Bad Randomness", "Front Running", "Time manipulation"], "additionalProperties": false}, "confidence": {"type": "object", "properties": {"Reentrancy": {"type": "number"}, "Access Control": {"type": "number"}, "Arithmetic": {"type": "number"}, "Unchecked Return Values": {"type": "number"}, "DoS": {"type": "number"}, "Bad Randomness": {"type": "number"}, "Front Running": {"type": "number"}, "Time manipulation": {"type": "number"}}, "required": ["Reentrancy", "Access Control", "Arithmetic", "Unchecked Return Values", "DoS", "Bad Randomness", "Front Running", "Time manipulation"], "additionalProperties": false}, "reasons": {"type": "object", "description": "category -> one-sentence justification, only for categories marked 1", "additionalProperties": {"type": "string"}}}, "required": ["labels", "confidence", "reasons"], "additionalProperties": false}', '--disable-slash-commands', '--strict-mcp-config', '--no-session-persistence']' timed out after 900 seconds
+pre-slice: 2311110 -> 1508422 chars (65.3%) across 200 contracts
+
+resuming from /Users/sj_ag77/AnchorSlice/dive-llm-eval/results/revision/repeats/anchorslice_run2.json.partial: 181 contracts already done
+[1/19] contract 19056 (5147 chars) ...   22.7s    15850 tok  agree 6/8
+[2/19] contract 19345 (17466 chars) ...   20.8s    10330 tok  agree 4/8
+[3/19] contract 19433 (11922 chars) ... FAILED after 3.0s
+[4/19] contract 19463 (28277 chars) ... FAILED after 3.0s
+[5/19] contract 19522 (17122 chars) ... FAILED after 3.1s
+[6/19] contract 19550 (11683 chars) ... FAILED after 7.9s
+[7/19] contract 19624 (2684 chars) ... FAILED after 3.1s
+[8/19] contract 19625 (4270 chars) ... FAILED after 3.1s
+[9/19] contract 19688 (4415 chars) ... FAILED after 3.0s
+[10/19] contract 19719 (11027 chars) ... FAILED after 3.1s
+[11/19] contract 19838 (2066 chars) ... FAILED after 3.0s
+[12/19] contract 19961 (17013 chars) ... FAILED after 3.5s
+[13/19] contract 19983 (12465 chars) ... FAILED after 3.1s
+[14/19] contract 20480 (5669 chars) ... FAILED after 3.4s
+[15/19] contract 20981 (15554 chars) ... FAILED after 3.7s
+[16/19] contract 21110 (11103 chars) ... FAILED after 3.2s
+[17/19] contract 21487 (13694 chars) ... FAILED after 3.1s
+[18/19] contract 21496 (17033 chars) ... FAILED after 3.0s
+[19/19] contract 21552 (17233 chars) ... FAILED after 3.2s
+
+==========================================================================
+Model claude-opus-5 (effort=high, prompt=calibrated5) vs DIVE labels - 183 contracts
+==========================================================================
+Label agreement    : 0.8374  (1226/1464 label cells)
+Exact match (8/8)  : 47/183
+Hamming loss       : 0.1626
+
+category                 DIVE+  LLM+  TP  FP  FN   agree   kappa
+Reentrancy                  87   126  85  41   2   0.765   0.539
+Access Control             132   172 128  44   4   0.738   0.141
+Arithmetic                  76   104  65  39  11   0.727   0.466
+Unchecked Return Values     36    30  26   4  10   0.923   0.742
+DoS                         26    24  13  11  13   0.869   0.444
+Bad Randomness              16     9   8   1   8   0.951   0.616
+Front Running               14     1   0   1  14   0.918  -0.010
+Time manipulation           39    68  36  32   3   0.809   0.551
+
+Wall clock         : 5371.29s over all calls, 26.86s/contract  (run was resumed; totals include earlier sessions)
+API time (CLI)     : 4827.0s
+Tokens             : 1941213 total (in 432, out 220487, cache-write 779869, cache-read 940425)
+Cost               : $14.0966
+
+Full results -> /Users/sj_ag77/AnchorSlice/dive-llm-eval/results/revision/repeats/anchorslice_run2.json
+pre-slice: 2311110 -> 1508422 chars (65.3%) across 200 contracts
+
+resuming from /Users/sj_ag77/AnchorSlice/dive-llm-eval/results/revision/repeats/anchorslice_run2.json.partial: 200 contracts already done
+[1/17] contract 19433 (11922 chars) ... FAILED after 2.9s
+[2/17] contract 19463 (28277 chars) ... FAILED after 3.1s
+[3/17] contract 19522 (17122 chars) ... FAILED after 3.4s
+[4/17] contract 19550 (11683 chars) ... FAILED after 3.1s
+[5/17] contract 19624 (2684 chars) ... FAILED after 3.2s
+[6/17] contract 19625 (4270 chars) ... FAILED after 3.1s
+[7/17] contract 19688 (4415 chars) ... FAILED after 3.1s
+[8/17] contract 19719 (11027 chars) ... FAILED after 3.0s
+[9/17] contract 19838 (2066 chars) ... FAILED after 3.0s
+[10/17] contract 19961 (17013 chars) ... FAILED after 3.1s
+[11/17] contract 19983 (12465 chars) ... FAILED after 3.7s
+[12/17] contract 20480 (5669 chars) ... FAILED after 3.1s
+[13/17] contract 20981 (15554 chars) ... FAILED after 3.1s
+[14/17] contract 21110 (11103 chars) ... FAILED after 3.0s
+[15/17] contract 21487 (13694 chars) ... FAILED after 7.2s
+[16/17] contract 21496 (17033 chars) ... FAILED after 3.7s
+[17/17] contract 21552 (17233 chars) ... FAILED after 3.1s
+
+==========================================================================
+Model claude-opus-5 (effort=high, prompt=calibrated5) vs DIVE labels - 183 contracts
+==========================================================================
+Label agreement    : 0.8374  (1226/1464 label cells)
+Exact match (8/8)  : 47/183
+Hamming loss       : 0.1626
+
+category                 DIVE+  LLM+  TP  FP  FN   agree   kappa
+Reentrancy                  87   126  85  41   2   0.765   0.539
+Access Control             132   172 128  44   4   0.738   0.141
+Arithmetic                  76   104  65  39  11   0.727   0.466
+Unchecked Return Values     36    30  26   4  10   0.923   0.742
+DoS                         26    24  13  11  13   0.869   0.444
+Bad Randomness              16     9   8   1   8   0.951   0.616
+Front Running               14     1   0   1  14   0.918  -0.010
+Time manipulation           39    68  36  32   3   0.809   0.551
+
+Wall clock         : 5370.81s over all calls, 26.85s/contract  (run was resumed; totals include earlier sessions)
+API time (CLI)     : 4827.0s
+Tokens             : 1941213 total (in 432, out 220487, cache-write 779869, cache-read 940425)
+Cost               : $14.0966
+
+Full results -> /Users/sj_ag77/AnchorSlice/dive-llm-eval/results/revision/repeats/anchorslice_run2.json
+pre-slice: 2311110 -> 1508422 chars (65.3%) across 200 contracts
+
+resuming from /Users/sj_ag77/AnchorSlice/dive-llm-eval/results/revision/repeats/anchorslice_run2.json.partial: 200 contracts already done
+[1/17] contract 19433 (11922 chars) ...   16.9s    10192 tok  agree 8/8
+[2/17] contract 19463 (28277 chars) ...   20.3s    11612 tok  agree 7/8
+[3/17] contract 19522 (17122 chars) ...   23.5s    20440 tok  agree 7/8
+[4/17] contract 19550 (11683 chars) ...   18.8s     9921 tok  agree 6/8
+[5/17] contract 19624 (2684 chars) ...   17.5s     6921 tok  agree 6/8
+[6/17] contract 19625 (4270 chars) ...   18.7s     7080 tok  agree 7/8
+[7/17] contract 19688 (4415 chars) ...   18.0s     7377 tok  agree 7/8
+[8/17] contract 19719 (11027 chars) ...   21.1s    10092 tok  agree 6/8
+[9/17] contract 19838 (2066 chars) ...   17.0s     6723 tok  agree 8/8
+[10/17] contract 19961 (17013 chars) ...   18.6s    10236 tok  agree 7/8
+[11/17] contract 19983 (12465 chars) ...   27.3s    10668 tok  agree 7/8
+[12/17] contract 20480 (5669 chars) ...   15.9s     7513 tok  agree 8/8
+[13/17] contract 20981 (15554 chars) ...   17.2s     6618 tok  agree 8/8
+[14/17] contract 21110 (11103 chars) ...   14.4s     9647 tok  agree 8/8
+[15/17] contract 21487 (13694 chars) ...   26.1s    22287 tok  agree 8/8
+[16/17] contract 21496 (17033 chars) ...   14.3s     9952 tok  agree 6/8
+[17/17] contract 21552 (17233 chars) ...   16.7s     9979 tok  agree 7/8
+
+==========================================================================
+Model claude-opus-5 (effort=high, prompt=calibrated5) vs DIVE labels - 200 contracts
+==========================================================================
+Label agreement    : 0.8419  (1347/1600 label cells)
+Exact match (8/8)  : 53/200
+Hamming loss       : 0.1581
+
+category                 DIVE+  LLM+  TP  FP  FN   agree   kappa
+Reentrancy                  98   139  96  43   2   0.775   0.553
+Access Control             144   188 140  48   4   0.740   0.151
+Arithmetic                  84   115  73  42  11   0.735   0.482
+Unchecked Return Values     38    32  28   4  10   0.930   0.758
+DoS                         26    25  13  12  13   0.875   0.438
+Bad Randomness              16     9   8   1   8   0.955   0.618
+Front Running               15     1   0   1  15   0.920  -0.009
+Time manipulation           42    75  39  36   3   0.805   0.544
+
+Wall clock         : 5635.33s over all calls, 28.18s/contract  (run was resumed; totals include earlier sessions)
+API time (CLI)     : 5088.2s
+Tokens             : 2118471 total (in 470, out 239535, cache-write 855540, cache-read 1022926)
+Cost               : $15.371
+
+Full results -> /Users/sj_ag77/AnchorSlice/dive-llm-eval/results/revision/repeats/anchorslice_run2.json

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live dashboard for the revision runs: python3 revision_dashboard.py [port]
+"""Live dashboard for the revision runs: python3 revision_dashboard.py [port] [ablation|repeats]
 
 Serves a page on localhost that refreshes every 5 s from the run checkpoints of
 results/revision/ablation/: progress per step, every contract as it completes, and
@@ -9,7 +9,8 @@ import json, os, sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = os.path.join(HERE, 'results', 'revision', 'ablation')
+QUEUE = sys.argv[2] if len(sys.argv) > 2 else 'ablation'
+D = os.path.join(HERE, 'results', 'revision', QUEUE)
 F = os.path.join(HERE, 'results', 'exp200', 'final200')
 CATS = ['Reentrancy', 'Access Control', 'Arithmetic', 'Unchecked Return Values',
         'DoS', 'Bad Randomness', 'Front Running', 'Time manipulation']
@@ -17,6 +18,15 @@ SHORT = ['RE', 'AC', 'AR', 'UR', 'DoS', 'BR', 'FR', 'TM']
 STEPS = [('step2_libraries', '2 · comments + libraries'), ('step4_anchorslice', '4 · AnchorSlice (full)'),
          ('step3_notags', '3 · slice without tags'), ('step1_comments', '1 · comments removed')]
 B = {r['contractID']: r for r in json.load(open(os.path.join(F, 'armB_full_cal5.json')))['records']}
+BLABEL = {}
+TITLE = 'Ablation runs'
+if QUEUE == 'repeats':          # each repeat is compared with run 1 of the same arm
+    TITLE = 'Repeated runs'
+    A1 = os.path.join(HERE, 'results', 'revision', 'ablation')
+    R1 = {k: {r['contractID']: r for r in json.load(open(os.path.join(A1, f)))['records'] if 'prediction' in r}
+          for k, f in (('cleanup', 'step2_libraries.json'), ('anchorslice', 'step4_anchorslice.json'))}
+    STEPS = [('cleanup_run2', 'Cleanup · run 2'), ('anchorslice_run2', 'AnchorSlice · run 2'),
+             ('cleanup_run3', 'Cleanup · run 3'), ('anchorslice_run3', 'AnchorSlice · run 3')]
 
 
 def load(name):
@@ -53,7 +63,8 @@ def data():
         recs = load(name)
         ids = [r['contractID'] for r in recs]
         mine = scores(recs)
-        base = scores([B[i] for i in ids if i in B])
+        Bs, blabel = (R1[name.split('_')[0]], 'run 1') if QUEUE == 'repeats' else (B, 'complete source')
+        base = scores([Bs[i] for i in ids if i in Bs])
         n = len(recs)
         feed = []
         for r in reversed(recs[-25:]):
@@ -66,12 +77,13 @@ def data():
         out['steps'].append({'name': label, 'n': n, 'mine': mine, 'base': base,
                              'tok': sum(r['usage']['total_tokens'] for r in recs) / n if n else 0,
                              'cost': sum(r['cost_usd'] for r in recs) / n if n else 0,
-                             'btok': sum(B[i]['usage']['total_tokens'] for i in ids) / n if n else 0,
+                             'btok': sum(Bs[i]['usage']['total_tokens'] for i in ids) / n if n else 0,
+                             'blabel': blabel,
                              'feed': feed})
     return out
 
 
-PAGE = r'''<!doctype html><html><head><meta charset="utf-8"><title>Ablation runs</title>
+PAGE = r'''<!doctype html><html><head><meta charset="utf-8"><title>__TITLE__</title>
 <style>
 :root{--bg:#f6f8f9;--card:#fff;--ink:#1b2733;--mute:#5a6672;--line:#dde3e7;--acc:#1f6f8b;--tp:#2e7d4f;--fp:#c2683a;--fn:#b03a3a;--tn:#e4e9ec}
 @media (prefers-color-scheme:dark){:root{--bg:#12171b;--card:#1a2127;--ink:#e6edf2;--mute:#9aa7b2;--line:#2b343b;--tn:#2b343b}}
@@ -92,8 +104,8 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums} td,
 pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;white-space:pre-wrap;margin-top:12px}
 .legend span{display:inline-block;margin-right:10px;font-size:12px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 </style></head><body><main>
-<h1>Ablation runs — live</h1>
-<div class="sub">Decision rules fixed, only the input changes. Each step is compared with the complete source under the same decision rules, on the same contracts. Refreshes every 5 s.
+<h1>__TITLE__ — live</h1>
+<div class="sub">Decision rules fixed. Ablation: each step against the complete source; repeats: each run against run 1 of the same arm, on the same contracts. Refreshes every 5 s.
 <span class="legend"><span><i class="tp"></i>found</span><span><i class="fn"></i>missed</span><span><i class="fp"></i>false alarm</span><span><i class="tn"></i>correct no</span></span></div>
 <div class="grid" id="g"></div><pre id="log"></pre></main>
 <script>
@@ -103,7 +115,7 @@ async function tick(){
  try{const r=await fetch('/data');const j=await r.json();
  document.getElementById('g').innerHTML=j.steps.map(s=>`<div class="card"><h2>${s.name}</h2>
  <div>${s.n} / 200 contracts</div><div class="bar"><i style="width:${s.n/2}%"></i></div>
- ${s.n?`<table><tr><th></th><th>this step</th><th>complete source</th><th>Δ</th></tr>
+ ${s.n?`<table><tr><th></th><th>this run</th><th>${s.blabel}</th><th>Δ</th></tr>
  <tr><td>micro F1</td><td>${f(s.mine.micro)}</td><td>${f(s.base.micro)}</td><td>${delta(s.mine.micro,s.base.micro)}</td></tr>
  <tr><td>macro F1</td><td>${f(s.mine.macro)}</td><td>${f(s.base.macro)}</td><td>${delta(s.mine.macro,s.base.macro)}</td></tr>
  <tr><td>agreement</td><td>${f(s.mine.agree)}</td><td>${f(s.base.agree)}</td><td>${delta(s.mine.agree,s.base.agree)}</td></tr>
@@ -121,7 +133,7 @@ class H(BaseHTTPRequestHandler):
         if self.path.startswith('/data'):
             body = json.dumps(data()).encode(); ctype = 'application/json'
         else:
-            body = PAGE.encode(); ctype = 'text/html; charset=utf-8'
+            body = PAGE.replace('__TITLE__', TITLE).encode(); ctype = 'text/html; charset=utf-8'
         self.send_response(200); self.send_header('Content-Type', ctype)
         self.send_header('Cache-Control', 'no-store'); self.end_headers(); self.wfile.write(body)
 

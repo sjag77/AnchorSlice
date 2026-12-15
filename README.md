@@ -43,6 +43,9 @@ contract, the same decision rules in every arm except A. 95% contract-level boot
   cleanup (95% CI 0.024–0.067, permutation p < 10⁻⁴), +0.044 on the held-out contracts; the largest
   gain is arithmetic (F1 0.59 → 0.73). The slicer of the original submission, with tags but no cues,
   did not improve on the cleanup (0.693).
+- **The gain is not run-to-run noise**: three runs each of Cleanup and AnchorSlice vary by at most
+  0.008 in micro F1 (Cleanup 0.711 / 0.703 / 0.706, AnchorSlice 0.756 / 0.758 / 0.755); pooled over the
+  runs the gain is +0.050 (95% CI 0.033–0.067), and macro F1 rises by +0.025 (0.005–0.045).
 - Against the complete source with the same rules, AnchorSlice reads 11.7% fewer tokens, costs 11.7%
   less and takes 31.1% less time while raising micro F1 by 0.060.
 
@@ -55,7 +58,7 @@ both follow that annotation policy; on another corpus they would be re-estimated
 
 ## Browse every run
 
-**[`docs/index.html`](docs/index.html)** shows every detector run in this repository (39 runs, from
+**[`docs/index.html`](docs/index.html)** shows every detector run in this repository (43 runs, from
 the pilot to the paper's four arms and the cue calibration): per-category scores and, for every
 contract, the DIVE labels, the detector's labels, its confidence, its stated reasons, tokens and cost.
 Open the file in a browser (no server needed) or serve `docs/` with GitHub Pages. A plain table of the
@@ -85,6 +88,8 @@ dive-llm-eval/
     ├── RUNS.md                  catalogue of every run
     ├── exp200/                  Arms A and B and the original slicer on the 200 contracts
     ├── revision/ablation/       Cleanup and AnchorSlice on the 200 contracts, statistics, analysis
+    ├── revision/repeats/        runs 2 and 3 of both arms; repeats_analysis.json (revision_repeats_analysis.py)
+    ├── revision/humanaudited/   SmartBugs-curated detection samples (annotation comments removed)
     ├── revision/calibration/    the two cue-calibration rounds (plan, status, every run)
     ├── revision/                retention, baselines, dependency completeness, operational views
     ├── exp70/, exploration/, pilot/   development and earlier runs
