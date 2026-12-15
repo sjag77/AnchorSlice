@@ -1,0 +1,156 @@
+pre-slice: 1495071 -> 979351 chars (65.5%) across 130 contracts
+
+[1/130] contract 304 (12132 chars) ...  166.0s     4860 tok  agree 5/8
+[2/130] contract 343 (11398 chars) ...  205.3s     5145 tok  agree 3/8
+[3/130] contract 351 (1413 chars) ...   88.6s     2934 tok  agree 5/8
+[4/130] contract 782 (11532 chars) ...  156.3s     5121 tok  agree 7/8
+[5/130] contract 961 (20715 chars) ...   85.7s     3031 tok  agree 8/8
+[6/130] contract 1267 (6520 chars) ...  103.0s     3333 tok  agree 7/8
+[7/130] contract 1465 (8330 chars) ...  132.6s     4436 tok  agree 5/8
+[8/130] contract 1552 (1560 chars) ...   76.1s     2800 tok  agree 7/8
+[9/130] contract 1743 (8868 chars) ...  147.6s     4911 tok  agree 7/8
+[10/130] contract 1815 (16225 chars) ...  183.7s     5722 tok  agree 3/8
+[11/130] contract 1914 (17293 chars) ...  196.9s     5431 tok  agree 6/8
+[12/130] contract 2192 (4273 chars) ...  114.4s     3821 tok  agree 8/8
+[13/130] contract 2663 (8587 chars) ...  119.0s     4319 tok  agree 4/8
+[14/130] contract 2722 (17680 chars) ...  216.6s     5477 tok  agree 4/8
+[15/130] contract 2944 (17086 chars) ...  163.7s     5270 tok  agree 5/8
+[16/130] contract 3310 (24700 chars) ...  123.7s     4466 tok  agree 7/8
+[17/130] contract 3455 (3207 chars) ...  110.3s     3354 tok  agree 5/8
+[18/130] contract 3466 (2723 chars) ...   93.1s     3287 tok  agree 5/8
+[19/130] contract 3549 (12162 chars) ...  170.6s     5334 tok  agree 6/8
+[20/130] contract 3607 (12213 chars) ...   99.2s     3436 tok  agree 5/8
+[21/130] contract 3655 (23663 chars) ...  280.7s     7843 tok  agree 5/8
+[22/130] contract 4012 (25557 chars) ...  206.1s     5868 tok  agree 4/8
+[23/130] contract 4028 (9135 chars) ...  124.7s     3778 tok  agree 6/8
+[24/130] contract 4358 (6210 chars) ...  102.0s     3342 tok  agree 6/8
+[25/130] contract 4399 (6475 chars) ...  108.7s     3732 tok  agree 4/8
+[26/130] contract 4869 (11435 chars) ...  134.5s     4312 tok  agree 6/8
+[27/130] contract 5660 (13884 chars) ...  163.9s     4996 tok  agree 7/8
+[28/130] contract 5664 (9699 chars) ...  140.6s     4531 tok  agree 3/8
+[29/130] contract 5678 (3128 chars) ...  102.5s     3257 tok  agree 6/8
+[30/130] contract 5700 (11672 chars) ...   79.1s     2924 tok  agree 7/8
+[31/130] contract 5935 (4156 chars) ...   91.4s     3372 tok  agree 5/8
+[32/130] contract 6109 (17411 chars) ...  161.3s     5073 tok  agree 5/8
+[33/130] contract 6273 (9493 chars) ...  160.0s     4627 tok  agree 4/8
+[34/130] contract 6377 (4804 chars) ...  103.9s     3586 tok  agree 4/8
+[35/130] contract 6515 (13721 chars) ...  243.0s     5729 tok  agree 6/8
+[36/130] contract 6517 (11795 chars) ...  177.0s     5211 tok  agree 6/8
+[37/130] contract 6572 (2116 chars) ...   82.2s     3073 tok  agree 5/8
+[38/130] contract 6580 (17007 chars) ...  198.6s     5381 tok  agree 6/8
+[39/130] contract 6634 (25803 chars) ...  297.0s     8253 tok  agree 6/8
+[40/130] contract 6966 (5479 chars) ...   94.5s     3261 tok  agree 7/8
+[41/130] contract 7277 (11885 chars) ...  157.1s     5200 tok  agree 6/8
+[42/130] contract 7319 (11055 chars) ...  164.4s     4727 tok  agree 5/8
+[43/130] contract 7369 (17132 chars) ...  197.7s     5386 tok  agree 6/8
+[44/130] contract 7490 (3043 chars) ...   99.9s     3229 tok  agree 4/8
+[45/130] contract 7727 (3356 chars) ...   94.6s     3115 tok  agree 6/8
+[46/130] contract 7827 (2946 chars) ...   87.2s     3052 tok  agree 6/8
+[47/130] contract 7856 (26301 chars) ...  210.5s     6047 tok  agree 3/8
+[48/130] contract 8189 (11518 chars) ...  175.8s     5285 tok  agree 6/8
+[49/130] contract 8235 (23174 chars) ...  218.7s     6372 tok  agree 7/8
+[50/130] contract 8626 (14797 chars) ...  131.0s     4277 tok  agree 4/8
+[51/130] contract 8941 (7705 chars) ...  122.0s     3908 tok  agree 7/8
+[52/130] contract 9361 (8266 chars) ...   78.7s     2904 tok  agree 5/8
+[53/130] contract 9377 (11619 chars) ...  155.7s     5109 tok  agree 4/8
+[54/130] contract 9437 (11286 chars) ...  156.1s     4998 tok  agree 2/8
+[55/130] contract 9505 (21164 chars) ...  107.4s     3559 tok  agree 6/8
+[56/130] contract 9562 (17884 chars) ...  205.6s     5495 tok  agree 6/8
+[57/130] contract 9650 (7426 chars) ...  109.8s     3479 tok  agree 6/8
+[58/130] contract 9702 (9717 chars) ...  175.6s     4555 tok  agree 8/8
+[59/130] contract 9791 (17162 chars) ...  195.2s     5379 tok  agree 6/8
+[60/130] contract 9857 (16151 chars) ...  205.7s     5580 tok  agree 6/8
+[61/130] contract 9882 (5625 chars) ...  121.0s     3716 tok  agree 7/8
+[62/130] contract 9892 (2969 chars) ...   98.8s     3266 tok  agree 5/8
+[63/130] contract 10226 (5296 chars) ...   85.8s     3215 tok  agree 4/8
+[64/130] contract 10537 (12660 chars) ...   86.0s     3282 tok  agree 5/8
+[65/130] contract 10569 (5759 chars) ...   97.1s     3596 tok  agree 7/8
+[66/130] contract 10985 (6750 chars) ...  126.0s     4218 tok  agree 8/8
+[67/130] contract 11024 (7001 chars) ...  146.6s     4324 tok  agree 5/8
+[68/130] contract 11030 (8199 chars) ...  177.3s     4674 tok  agree 7/8
+[69/130] contract 11099 (11490 chars) ...  167.6s     5018 tok  agree 8/8
+[70/130] contract 11261 (1301 chars) ...   91.1s     2921 tok  agree 6/8
+[71/130] contract 11266 (28109 chars) ...  249.7s     6900 tok  agree 1/8
+[72/130] contract 11354 (26276 chars) ...  183.3s     5742 tok  agree 7/8
+[73/130] contract 11585 (16253 chars) ...  140.0s     4666 tok  agree 6/8
+[74/130] contract 11618 (11514 chars) ...  175.4s     5191 tok  agree 4/8
+[75/130] contract 12167 (4526 chars) ...  114.0s     3655 tok  agree 7/8
+[76/130] contract 12212 (11928 chars) ...  168.1s     5173 tok  agree 7/8
+[77/130] contract 12302 (9501 chars) ...  162.3s     4596 tok  agree 3/8
+[78/130] contract 12377 (8287 chars) ...  129.8s     4425 tok  agree 5/8
+[79/130] contract 12404 (22547 chars) ...  186.1s     5503 tok  agree 3/8
+[80/130] contract 12589 (2429 chars) ...  111.1s     3324 tok  agree 8/8
+[81/130] contract 12648 (5202 chars) ...   76.7s     2935 tok  agree 3/8
+[82/130] contract 12653 (7121 chars) ...   80.2s     3117 tok  agree 5/8
+[83/130] contract 12886 (10886 chars) ...  107.6s     3672 tok  agree 5/8
+[84/130] contract 12910 (6404 chars) ...  126.3s     4220 tok  agree 7/8
+[85/130] contract 13172 (6948 chars) ...   89.0s     3254 tok  agree 6/8
+[86/130] contract 13255 (11938 chars) ...  108.7s     3820 tok  agree 6/8
+[87/130] contract 13394 (10639 chars) ...  140.1s     4242 tok  agree 5/8
+[88/130] contract 13707 (13360 chars) ...  156.9s     4710 tok  agree 6/8
+[89/130] contract 13726 (17015 chars) ...  164.1s     5194 tok  agree 5/8
+[90/130] contract 13967 (9860 chars) ...   98.5s     3552 tok  agree 5/8
+[91/130] contract 14274 (15727 chars) ...   80.9s     2877 tok  agree 7/8
+[92/130] contract 14288 (11976 chars) ...  162.1s     5234 tok  agree 4/8
+[93/130] contract 14499 (22280 chars) ...  286.4s     7954 tok  agree 6/8
+[94/130] contract 14546 (10204 chars) ...  106.2s     3725 tok  agree 8/8
+[95/130] contract 14953 (5390 chars) ...  110.2s     3795 tok  agree 6/8
+[96/130] contract 15838 (10102 chars) ...  133.6s     4458 tok  agree 6/8
+[97/130] contract 15980 (16190 chars) ...   77.7s     2919 tok  agree 4/8
+[98/130] contract 16147 (5144 chars) ...   85.6s     3180 tok  agree 5/8
+[99/130] contract 16674 (11815 chars) ...  127.7s     4075 tok  agree 6/8
+[100/130] contract 16767 (2715 chars) ...  109.3s     3267 tok  agree 7/8
+[101/130] contract 16804 (11155 chars) ...  163.2s     5048 tok  agree 2/8
+[102/130] contract 17045 (27553 chars) ...  252.7s     6065 tok  agree 2/8
+[103/130] contract 17347 (10714 chars) ...  122.2s     4291 tok  agree 4/8
+[104/130] contract 17922 (5133 chars) ...  135.4s     3956 tok  agree 7/8
+[105/130] contract 18212 (16085 chars) ...  158.2s     4989 tok  agree 4/8
+[106/130] contract 18332 (11327 chars) ...  174.5s     5116 tok  agree 4/8
+[107/130] contract 18348 (16940 chars) ...  181.6s     5258 tok  agree 7/8
+[108/130] contract 18773 (9981 chars) ...   88.6s     3437 tok  agree 8/8
+[109/130] contract 18836 (10862 chars) ...  176.5s     5025 tok  agree 6/8
+[110/130] contract 18862 (12173 chars) ...  107.3s     3852 tok  agree 8/8
+[111/130] contract 18953 (13122 chars) ...  180.4s     5345 tok  agree 4/8
+[112/130] contract 19056 (5147 chars) ...  106.0s     3497 tok  agree 4/8
+[113/130] contract 19345 (17466 chars) ...  214.7s     5548 tok  agree 6/8
+[114/130] contract 19433 (11922 chars) ...  167.9s     5271 tok  agree 6/8
+[115/130] contract 19463 (28277 chars) ...  201.8s     6057 tok  agree 4/8
+[116/130] contract 19522 (17122 chars) ...  191.3s     5364 tok  agree 6/8
+[117/130] contract 19550 (11683 chars) ...  182.3s     5246 tok  agree 4/8
+[118/130] contract 19624 (2684 chars) ...   90.6s     3114 tok  agree 3/8
+[119/130] contract 19625 (4270 chars) ...   90.9s     3180 tok  agree 6/8
+[120/130] contract 19688 (4415 chars) ...  113.6s     3658 tok  agree 6/8
+[121/130] contract 19719 (11027 chars) ...  167.0s     5075 tok  agree 3/8
+[122/130] contract 19838 (2066 chars) ...   91.3s     3117 tok  agree 7/8
+[123/130] contract 19961 (17013 chars) ...  182.5s     5326 tok  agree 6/8
+[124/130] contract 19983 (12465 chars) ...  169.2s     5317 tok  agree 7/8
+[125/130] contract 20480 (5669 chars) ...  120.1s     3750 tok  agree 8/8
+[126/130] contract 20981 (15554 chars) ...   83.0s     2982 tok  agree 5/8
+[127/130] contract 21110 (11103 chars) ...  150.4s     4860 tok  agree 6/8
+[128/130] contract 21487 (13694 chars) ...  193.2s     5633 tok  agree 5/8
+[129/130] contract 21496 (17033 chars) ...  190.9s     5307 tok  agree 5/8
+[130/130] contract 21552 (17233 chars) ...  200.3s     5387 tok  agree 7/8
+
+==========================================================================
+Model qwen2.5-coder:7b (effort=high, prompt=calibrated5) vs DIVE labels - 130 contracts
+==========================================================================
+Label agreement    : 0.6865  (714/1040 label cells)
+Exact match (8/8)  : 10/130
+Hamming loss       : 0.3135
+
+category                 DIVE+  LLM+  TP  FP  FN   agree   kappa
+Reentrancy                  67    64  34  30  33   0.515   0.031
+Access Control              92   121  85  36   7   0.669  -0.030
+Arithmetic                  54    53  24  29  30   0.546   0.063
+Unchecked Return Values     28    55  21  34   7   0.685   0.309
+DoS                         17    63   9  54   8   0.523   0.024
+Bad Randomness               9     5   1   4   8   0.908   0.098
+Front Running                8    18   0  18   8   0.800  -0.093
+Time manipulation           26    18  12   6  14   0.846   0.457
+
+Wall clock         : 18745.2s over all calls, 144.19s/contract
+API time (CLI)     : 18744.8s
+Tokens             : 577969 total (in 528642, out 49327, cache-write 0, cache-read 0)
+Cost               : $0.0
+
+Full results -> results/revision/opensource/qwen25coder7b_anchorslice_130.json

@@ -25,6 +25,12 @@ if QUEUE == 'humanaudited':     # SmartBugs-curated: recall of the human-annotat
     TITLE = 'SmartBugs-curated (human-annotated)'
     STEPS = [('smartbugs_anchorslice', 'AnchorSlice · SmartBugs-curated')]
     TOTAL = len(json.load(open(os.path.join(D, 'smartbugs_samples.json')))['samples'])
+if QUEUE == 'opensource':       # local open-weight detector against AnchorSlice with Opus
+    TITLE = 'AnchorSlice with Qwen2.5-Coder 7B (local)'
+    A1 = os.path.join(HERE, 'results', 'revision', 'ablation')
+    R1 = {'qwen25coder7b': {r['contractID']: r for r in json.load(open(os.path.join(A1, 'step4_anchorslice.json')))['records'] if 'prediction' in r}}
+    STEPS = [('qwen25coder7b_anchorslice_130', 'AnchorSlice · Qwen2.5-Coder 7B on 130 held-out contracts')]
+    TOTAL = 130
 if QUEUE == 'sonnet':           # AnchorSlice with Sonnet against AnchorSlice with Opus
     TITLE = 'AnchorSlice with Claude Sonnet'
     A1 = os.path.join(HERE, 'results', 'revision', 'ablation')
@@ -67,13 +73,15 @@ def scores(recs):
 def data():
     out = {'steps': [], 'log': ''}
     q = os.path.join(D, 'queue.log')
+    if not os.path.exists(q) and STEPS:
+        q = os.path.join(D, STEPS[0][0] + '.log')
     if os.path.exists(q):
         out['log'] = ''.join(open(q).readlines()[-6:])
     for name, label in STEPS:
         recs = load(name)
         ids = [r['contractID'] for r in recs]
         mine = scores(recs)
-        Bs, blabel = (R1[name.split('_')[0]], 'Opus' if QUEUE == 'sonnet' else 'run 1') if QUEUE in ('repeats', 'sonnet') else ({}, '') if QUEUE == 'humanaudited' else (B, 'complete source')
+        Bs, blabel = (R1[name.split('_')[0]], 'Opus' if QUEUE in ('sonnet', 'opensource') else 'run 1') if QUEUE in ('repeats', 'sonnet', 'opensource') else ({}, '') if QUEUE == 'humanaudited' else (B, 'complete source')
         base = scores([Bs[i] for i in ids if i in Bs])
         n = len(recs)
         feed = []

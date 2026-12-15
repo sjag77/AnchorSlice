@@ -30,6 +30,7 @@ CATALOG = [
   'complete source, one-line instruction', 'Tables 7-9: ordinary practice'),
  ('exp200/final200/arm2_v5_slice2.json', 'Paper: detection (200 contracts)', 'Original slicer',
   'tagged slice of the original submission (slice2_exp200.py), no cues, decision rules', 'Table 8 note: tags without cues'),
+ ('revision/opensource/qwen25coder7b_anchorslice_130.json', 'Open-weight detector (130 held-out contracts)', 'AnchorSlice with Qwen2.5-Coder 7B (local)', 'tagged slice + corpus cues, decision rules; Qwen2.5-Coder-7B-Instruct Q4_K_M via Ollama, temperature 0', 'Section IV-M, Table 11'),
  ('revision/sonnet/sonnet_anchorslice.json', 'Second detector (200 contracts)', 'AnchorSlice with Claude Sonnet 5', 'tagged slice + corpus cues (slice_r2.py), decision rules; detector claude-sonnet-5', 'Section IV-M, Table 11'),
  ('revision/humanaudited/smartbugs_anchorslice.json', 'Human-annotated contracts (SmartBugs-curated)', 'AnchorSlice on SmartBugs-curated', '139 contracts, comments removed; one annotated fault per contract (score by recall)', 'Section IV-L'),
  ('revision/repeats/anchorslice_run2.json', 'Repeated runs (200 contracts)', 'AnchorSlice, run 2', 'tagged slice + corpus cues (slice_r2.py), decision rules', 'Section IV-K, Table 10'),

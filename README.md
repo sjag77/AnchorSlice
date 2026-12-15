@@ -59,6 +59,11 @@ contract, the same decision rules in every arm except A. 95% contract-level boot
   mostly in access control, so the decision rules carry the operating point of the detector they were
   derived with.
 
+- **With an open-weight detector run on a laptop** (Qwen2.5-Coder-7B-Instruct, 4-bit, Ollama, CPU): micro F1
+  0.533 on the 130 held-out contracts, above the one-line instruction given to Opus (0.340), at no cost.
+  Set up with `setup_local_model.sh` (or `import_local_model.sh` for a downloaded GGUF) and run with
+  `run_local_model.sh`; `run_eval.py --backend ollama` uses the same prompt, input and schema.
+
 What the slicer keeps is validated without any detector: all 463 labelled category instances keep a
 tagged block (≥ 99.4% per category on 2,000 unseen contracts), 215 of 216 hand-annotated vulnerable
 lines of SmartBugs-curated and 93.5% of 866 audited DAppSCAN findings survive.
@@ -68,7 +73,7 @@ both follow that annotation policy; on another corpus they would be re-estimated
 
 ## Browse every run
 
-**[`docs/index.html`](docs/index.html)** shows every detector run in this repository (45 runs, from
+**[`docs/index.html`](docs/index.html)** shows every detector run in this repository (46 runs, from
 the pilot to the paper's four arms and the cue calibration): per-category scores and, for every
 contract, the DIVE labels, the detector's labels, its confidence, its stated reasons, tokens and cost.
 Open the file in a browser (no server needed) or serve `docs/` with GitHub Pages. A plain table of the
